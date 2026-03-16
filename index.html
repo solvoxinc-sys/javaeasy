@@ -3,1581 +3,1341 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>JavaEasy – Learn Java Step by Step</title>
+<title>JavaEasy – Learn Java Like JMSE</title>
 <style>
-/* ===== RESET ===== */
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-
-/* ===== VARIABLES ===== */
+*{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --orange:#e8690b;
-  --orange-lt:#fff3e8;
-  --orange-border:#f5a623;
-  --blue:#1565c0;
-  --blue-lt:#e3f0ff;
-  --green:#2e7d32;
-  --green-lt:#e8f5e9;
-  --red:#c62828;
-  --red-lt:#ffebee;
-  --purple:#6a1b9a;
-  --purple-lt:#f3e5f5;
-  --teal:#00695c;
-  --teal-lt:#e0f2f1;
-  --yellow-lt:#fffde7;
-  --yellow-border:#f9a825;
-  --gray1:#f5f5f5;
-  --gray2:#eeeeee;
-  --gray3:#bdbdbd;
-  --text:#212121;
-  --text2:#555;
-  --border:#ddd;
-  --sidebar-w:260px;
-  --header-h:52px;
-  --code-bg:#1a1a2e;
-  --radius:6px;
-  --shadow:0 2px 8px rgba(0,0,0,.1);
+  --orange:#e8690b;--orange2:#fff3e8;--blue:#1565c0;--blue2:#e8f0fe;
+  --green:#256029;--green2:#e8f5e9;--red:#b71c1c;--red2:#ffebee;
+  --purple:#4a148c;--purple2:#f3e5f5;--teal:#004d40;--teal2:#e0f2f1;
+  --dark:#222;--gray:#f5f5f5;--border:#ddd;--sidebar:260px;--hdr:50px;
 }
-
-/* ===== BODY ===== */
-body{font-family:Arial,sans-serif;font-size:15px;color:var(--text);background:#fff;line-height:1.7}
-
-/* ===== TOP HEADER ===== */
-#topbar{
-  position:fixed;top:0;left:0;right:0;height:var(--header-h);
-  background:var(--orange);color:#fff;
-  display:flex;align-items:center;gap:16px;
-  padding:0 16px;z-index:1000;
-  box-shadow:0 2px 6px rgba(0,0,0,.25);
-}
-#topbar .brand{font-size:1.3rem;font-weight:700;white-space:nowrap;letter-spacing:.5px}
-#topbar .brand span{color:#ffe082}
-#search-box{
-  flex:1;max-width:480px;position:relative;
-}
-#search-box input{
-  width:100%;padding:7px 14px 7px 36px;
-  border:none;border-radius:4px;font-size:14px;
-  background:#fff;color:#333;outline:none;
-}
-#search-icon{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:#999;font-size:16px}
-#search-drop{
-  display:none;position:absolute;top:calc(100%+4px);left:0;right:0;
-  background:#fff;border:1px solid var(--border);border-radius:4px;
-  box-shadow:0 4px 16px rgba(0,0,0,.15);max-height:320px;overflow-y:auto;z-index:2000;
-}
-#search-drop.open{display:block}
-.sd-item{padding:10px 14px;cursor:pointer;border-bottom:1px solid #f0f0f0}
-.sd-item:hover{background:#fff8f0}
-.sd-item .sd-t{font-weight:700;font-size:14px;color:#333}
-.sd-item .sd-s{font-size:12px;color:var(--orange);margin-top:2px}
-#topbar-right{color:rgba(255,255,255,.8);font-size:13px;white-space:nowrap}
-
-/* ===== LAYOUT ===== */
-#wrap{display:flex;margin-top:var(--header-h);min-height:calc(100vh - var(--header-h))}
-
-/* ===== SIDEBAR ===== */
-#sidebar{
-  width:var(--sidebar-w);flex-shrink:0;
-  background:#f9f9f9;border-right:2px solid var(--orange);
-  position:sticky;top:var(--header-h);height:calc(100vh - var(--header-h));
-  overflow-y:auto;
-}
-.sb-head{
-  background:var(--orange);color:#fff;
-  padding:10px 14px;font-weight:700;font-size:13px;
-  letter-spacing:.5px;text-transform:uppercase;
-}
-.sb-section{
-  padding:6px 0 2px;
-  border-bottom:1px solid #e0e0e0;
-}
-.sb-section-title{
-  padding:6px 14px 4px;
-  font-size:11px;font-weight:700;color:#fff;
-  text-transform:uppercase;letter-spacing:.8px;
-  background:var(--blue);
-}
-.sb-link{
-  display:flex;align-items:center;gap:8px;
-  padding:8px 14px;cursor:pointer;
-  font-size:13.5px;color:var(--text2);
-  border-left:3px solid transparent;
-  transition:all .12s;text-decoration:none;
-}
-.sb-link:hover{background:#fff3e8;color:var(--orange)}
-.sb-link.active{
-  background:#fff3e8;border-left-color:var(--orange);
-  color:var(--orange);font-weight:700;
-}
-.sb-num{
-  background:#e0e0e0;color:#666;
-  font-size:11px;font-weight:700;
-  width:20px;height:20px;border-radius:50%;
-  display:flex;align-items:center;justify-content:center;flex-shrink:0;
-}
-.sb-link.active .sb-num{background:var(--orange);color:#fff}
-
-/* ===== MAIN CONTENT ===== */
-#content{flex:1;padding:24px 28px;max-width:900px}
-
-/* ===== WELCOME ===== */
-#welcome{display:block}
-.welcome-top{
-  background:linear-gradient(135deg,var(--orange) 0%,#c75b00 100%);
-  color:#fff;border-radius:var(--radius);padding:28px 32px;margin-bottom:24px;
-}
-.welcome-top h1{font-size:2rem;font-weight:700;margin-bottom:8px}
-.welcome-top p{font-size:1.05rem;opacity:.9}
-.welcome-stats{display:flex;gap:24px;margin-top:18px;flex-wrap:wrap}
-.ws{background:rgba(255,255,255,.15);border-radius:var(--radius);padding:12px 20px;text-align:center}
-.ws big{display:block;font-size:1.8rem;font-weight:700;color:#ffe082}
-.ws small{font-size:12px;opacity:.8}
-.topic-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-top:6px}
-.tc{
-  background:#fff;border:1px solid var(--border);border-radius:var(--radius);
-  padding:14px;cursor:pointer;transition:all .15s;border-top:3px solid var(--orange);
-}
-.tc:hover{box-shadow:0 4px 16px rgba(232,105,11,.2);transform:translateY(-2px);border-top-color:var(--orange)}
-.tc-icon{font-size:1.6rem;margin-bottom:6px}
-.tc-cat{font-size:11px;color:var(--orange);font-weight:700;text-transform:uppercase;letter-spacing:.5px}
-.tc-title{font-weight:700;font-size:14px;margin-top:3px;color:var(--text)}
-
-/* ===== TOPIC PAGE ===== */
-#topic-page{display:none}
-
+body{font-family:Arial,sans-serif;font-size:14.5px;color:var(--dark);background:#fff;line-height:1.75}
+/* HEADER */
+#hdr{position:fixed;top:0;left:0;right:0;height:var(--hdr);background:var(--orange);
+  display:flex;align-items:center;gap:14px;padding:0 16px;z-index:999;
+  box-shadow:0 2px 5px rgba(0,0,0,.3)}
+.brand{font-size:1.25rem;font-weight:700;color:#fff;white-space:nowrap}
+.brand span{color:#ffe082}
+#sb{position:relative;flex:1;max-width:460px}
+#sb input{width:100%;padding:6px 12px 6px 34px;border-radius:3px;border:none;
+  font-size:13.5px;background:#fff;outline:none}
+#sb .si{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:#aaa}
+#sdrop{display:none;position:absolute;top:calc(100%+3px);left:0;right:0;background:#fff;
+  border:1px solid #ccc;max-height:300px;overflow-y:auto;z-index:9999;border-radius:3px;
+  box-shadow:0 4px 12px rgba(0,0,0,.15)}
+#sdrop.on{display:block}
+.si-item{padding:9px 13px;cursor:pointer;border-bottom:1px solid #f0f0f0;font-size:13.5px}
+.si-item:hover{background:#fff8f0}
+.si-t{font-weight:700;color:#222}
+.si-s{font-size:12px;color:var(--orange);margin-top:2px}
+/* LAYOUT */
+#wrap{display:flex;margin-top:var(--hdr);min-height:calc(100vh - var(--hdr))}
+/* SIDEBAR */
+#nav{width:var(--sidebar);flex-shrink:0;background:#f9f9f9;
+  border-right:3px solid var(--orange);
+  position:sticky;top:var(--hdr);height:calc(100vh - var(--hdr));overflow-y:auto}
+.nb{background:var(--orange);color:#fff;padding:9px 13px;font-weight:700;
+  font-size:12px;letter-spacing:.8px;text-transform:uppercase}
+.ncat{background:var(--blue);color:#fff;padding:6px 13px;font-size:11px;
+  font-weight:700;letter-spacing:.6px;text-transform:uppercase}
+.nlink{display:flex;align-items:center;gap:8px;padding:7px 13px;cursor:pointer;
+  color:#444;font-size:13.5px;border-left:3px solid transparent;transition:all .1s}
+.nlink:hover{background:#fff3e8;color:var(--orange)}
+.nlink.on{background:#fff3e8;border-left-color:var(--orange);color:var(--orange);font-weight:700}
+.nn{background:#e0e0e0;color:#666;font-size:11px;font-weight:700;width:20px;height:20px;
+  border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.nlink.on .nn{background:var(--orange);color:#fff}
+/* CONTENT */
+#ct{flex:1;padding:22px 28px;max-width:960px}
+/* WELCOME */
+.wh{background:var(--orange);color:#fff;border-radius:5px;padding:24px 28px;margin-bottom:20px}
+.wh h1{font-size:1.8rem;margin-bottom:6px}
+.wh p{opacity:.9;font-size:15px}
+.wstats{display:flex;gap:18px;margin-top:16px;flex-wrap:wrap}
+.ws{background:rgba(255,255,255,.15);border-radius:4px;padding:10px 18px;text-align:center}
+.ws big{display:block;font-size:1.7rem;font-weight:700;color:#ffe082}
+.ws small{font-size:11px;opacity:.8}
+.wcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin-top:4px}
+.wc{background:#fff;border:1px solid #ddd;border-radius:4px;padding:13px;cursor:pointer;
+  border-top:3px solid var(--orange);transition:all .15s}
+.wc:hover{box-shadow:0 3px 12px rgba(232,105,11,.2);transform:translateY(-2px)}
+.wc-icon{font-size:1.5rem;margin-bottom:5px}
+.wc-cat{font-size:11px;color:var(--orange);font-weight:700;text-transform:uppercase}
+.wc-title{font-weight:700;font-size:13.5px;margin-top:3px}
+/* TOPIC */
+#tp{display:none}
 /* Topic header */
-.topic-hdr{
-  background:var(--orange);color:#fff;
-  border-radius:var(--radius);padding:20px 24px;margin-bottom:20px;
-  position:relative;overflow:hidden;
-}
-.topic-hdr::after{
-  content:attr(data-icon);
-  position:absolute;right:16px;top:50%;transform:translateY(-50%);
-  font-size:5rem;opacity:.12;pointer-events:none;
-}
-.topic-hdr .t-badge{
-  display:inline-block;background:rgba(255,255,255,.2);
-  padding:2px 10px;border-radius:12px;font-size:12px;font-weight:700;
-  margin-bottom:8px;letter-spacing:.5px;
-}
-.topic-hdr h1{font-size:1.7rem;font-weight:700;margin-bottom:4px}
-.topic-hdr p{font-size:14px;opacity:.85}
-
-/* Content sections */
-.section{
-  background:#fff;border:1px solid var(--border);border-radius:var(--radius);
-  margin-bottom:16px;overflow:hidden;
-  box-shadow:0 1px 4px rgba(0,0,0,.06);
-}
-.section-head{
-  padding:10px 16px;font-weight:700;font-size:15px;
-  display:flex;align-items:center;gap:8px;cursor:pointer;
-  user-select:none;
-}
-.section-body{padding:16px 18px}
-/* Section color themes */
-.sec-orange .section-head{background:var(--orange-lt);border-bottom:2px solid var(--orange-border);color:#7a3800}
-.sec-blue   .section-head{background:var(--blue-lt);border-bottom:2px solid var(--blue);color:var(--blue)}
-.sec-green  .section-head{background:var(--green-lt);border-bottom:2px solid var(--green);color:var(--green)}
-.sec-purple .section-head{background:var(--purple-lt);border-bottom:2px solid var(--purple);color:var(--purple)}
-.sec-teal   .section-head{background:var(--teal-lt);border-bottom:2px solid var(--teal);color:var(--teal)}
-.sec-red    .section-head{background:var(--red-lt);border-bottom:2px solid var(--red);color:var(--red)}
-
-/* ===== INLINE HELPERS ===== */
-.section-body p{margin-bottom:10px;color:#333;font-size:14.5px}
-.section-body ul,.section-body ol{padding-left:20px;margin-bottom:10px}
-.section-body li{margin-bottom:5px;font-size:14.5px;color:#333}
-.section-body h3{font-size:15px;font-weight:700;margin:14px 0 6px;color:var(--blue)}
-
-/* Analogy */
-.analogy{
-  background:#fffde7;border-left:4px solid #f9a825;
-  border-radius:0 var(--radius) var(--radius) 0;
-  padding:12px 16px;margin:12px 0;font-size:14px;
-}
-.analogy b{display:block;color:#f57f17;margin-bottom:4px;font-size:13px}
-
-/* Real world */
-.rw{
-  background:#e8f5e9;border-left:4px solid #43a047;
-  border-radius:0 var(--radius) var(--radius) 0;
-  padding:12px 16px;margin:12px 0;font-size:14px;
-}
-.rw b{display:block;color:#2e7d32;margin-bottom:4px;font-size:13px}
-
-/* Note / tip */
-.note{
-  background:#e3f2fd;border-left:4px solid #1e88e5;
-  border-radius:0 var(--radius) var(--radius) 0;
-  padding:12px 16px;margin:12px 0;font-size:14px;
-}
-.note b{display:block;color:#1565c0;margin-bottom:4px;font-size:13px}
-
-.warn{
-  background:#fff8e1;border-left:4px solid #ffa000;
-  border-radius:0 var(--radius) var(--radius) 0;
-  padding:12px 16px;margin:12px 0;font-size:14px;
-}
-.warn b{display:block;color:#e65100;margin-bottom:4px;font-size:13px}
-
-/* Code block */
-.code-wrap{position:relative;margin:12px 0}
-.code-label{
-  display:inline-block;background:var(--orange);color:#fff;
-  font-size:11px;font-weight:700;padding:3px 10px;
-  border-radius:4px 4px 0 0;margin-bottom:0;letter-spacing:.5px;
-}
-pre{
-  background:var(--code-bg);color:#e8e8e8;
-  padding:14px 16px;border-radius:0 var(--radius) var(--radius) var(--radius);
-  font-family:'Courier New',monospace;font-size:13.5px;
-  line-height:1.8;overflow-x:auto;margin:0;
-}
-.kw{color:#cf88ff;font-weight:600}
+.th{background:var(--orange);color:#fff;border-radius:4px;padding:18px 22px;margin-bottom:18px;position:relative;overflow:hidden}
+.th::after{content:attr(data-icon);position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:5rem;opacity:.1;pointer-events:none}
+.tbadge{display:inline-block;background:rgba(255,255,255,.2);padding:2px 10px;border-radius:12px;font-size:11.5px;font-weight:700;margin-bottom:7px}
+.th h1{font-size:1.5rem;font-weight:700;margin-bottom:3px}
+.th p{opacity:.85;font-size:13.5px}
+/* SECTION */
+.sec{border:1px solid #ddd;border-radius:4px;margin-bottom:14px;overflow:hidden}
+.sh{padding:9px 14px;font-weight:700;font-size:14.5px;display:flex;align-items:center;gap:7px;border-bottom:2px solid transparent}
+.sb2{padding:14px 16px}
+/* colors */
+.or .sh{background:var(--orange2);border-bottom-color:var(--orange);color:#5d2e00}
+.bl .sh{background:var(--blue2);border-bottom-color:var(--blue);color:var(--blue)}
+.gr .sh{background:var(--green2);border-bottom-color:var(--green);color:var(--green)}
+.rd .sh{background:var(--red2);border-bottom-color:var(--red);color:var(--red)}
+.pu .sh{background:var(--purple2);border-bottom-color:var(--purple);color:var(--purple)}
+.tl .sh{background:var(--teal2);border-bottom-color:var(--teal);color:var(--teal)}
+/* text */
+.sb2 p{margin-bottom:9px;font-size:14.5px;color:#333}
+.sb2 ul,.sb2 ol{padding-left:20px;margin-bottom:9px}
+.sb2 li{margin-bottom:5px;font-size:14.5px;color:#333}
+.sb2 h3{font-size:14.5px;font-weight:700;margin:13px 0 6px;color:var(--blue);border-bottom:1px dashed #ccc;padding-bottom:3px}
+.sb2 h4{font-size:13.5px;font-weight:700;margin:10px 0 5px;color:var(--orange)}
+/* boxes */
+.box{border-left:4px solid;border-radius:0 4px 4px 0;padding:10px 14px;margin:10px 0;font-size:14px}
+.box b{display:block;font-size:12.5px;margin-bottom:4px}
+.ana{background:#fffde7;border-color:#f9a825}.ana b{color:#e65100}
+.rw{background:#e8f5e9;border-color:#43a047}.rw b{color:var(--green)}
+.note{background:#e3f2fd;border-color:#1e88e5}.note b{color:var(--blue)}
+.warn{background:#fff8e1;border-color:#ffa000}.warn b{color:#e65100}
+.imp{background:#fce4ec;border-color:#e91e63}.imp b{color:#880e4f}
+/* code */
+.cl{display:inline-block;background:var(--orange);color:#fff;font-size:11px;
+  font-weight:700;padding:3px 9px;border-radius:3px 3px 0 0;letter-spacing:.4px}
+pre{background:#1a1a2e;color:#e8e8e8;padding:13px 15px;border-radius:0 4px 4px 4px;
+  font-family:'Courier New',monospace;font-size:13.5px;line-height:1.8;overflow-x:auto;margin:0 0 12px}
+.kw{color:#cf88ff;font-weight:700}
 .cls{color:#82aaff}
 .str{color:#c3e88d}
 .num{color:#f78c6c}
-.cmt{color:#546e7a;font-style:italic}
+.cmt{color:#5c7a8a;font-style:italic}
 .fn{color:#82aaff}
-
-/* Output */
-.out-wrap{margin:0 0 12px}
-.out-label{
-  background:#2e7d32;color:#fff;
-  font-size:11px;font-weight:700;padding:3px 10px;
-  display:inline-block;border-radius:4px 4px 0 0;letter-spacing:.5px;
-}
-.out-box{
-  background:#f1f8e9;border:1px solid #a5d6a7;
-  border-radius:0 var(--radius) var(--radius) var(--radius);
-  padding:12px 16px;font-family:'Courier New',monospace;
-  font-size:13.5px;color:#1b5e20;line-height:1.7;
-}
-
-/* Table */
-table.nice{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
-table.nice th{background:var(--orange);color:#fff;padding:9px 12px;text-align:left}
-table.nice th:first-child{border-radius:4px 0 0 0}
-table.nice th:last-child{border-radius:0 4px 0 0}
-table.nice td{padding:8px 12px;border-bottom:1px solid #eee}
-table.nice tr:nth-child(even) td{background:#fafafa}
-table.nice tr:hover td{background:#fff8f0}
-
-/* Diagram */
-.diagram{
-  background:#fafafa;border:2px dashed #ccc;
-  border-radius:var(--radius);padding:16px;
-  margin:12px 0;text-align:center;overflow-x:auto;
-}
-.diagram-title{font-size:12px;color:#888;font-weight:700;margin-bottom:12px;text-transform:uppercase;letter-spacing:.5px}
-.diagram svg{max-width:100%;height:auto}
-
-/* Steps */
-.steps{margin:12px 0}
-.step{display:flex;gap:12px;margin-bottom:12px;align-items:flex-start}
-.step-n{
-  background:var(--orange);color:#fff;
-  width:26px;height:26px;border-radius:50%;
-  display:flex;align-items:center;justify-content:center;
-  font-weight:700;font-size:12px;flex-shrink:0;margin-top:2px;
-}
-.step-c{flex:1;font-size:14.5px;color:#333}
-
-/* Nav buttons */
-.nav-btns{display:flex;gap:10px;margin-top:20px;padding-top:16px;border-top:1px solid var(--border);flex-wrap:wrap}
-.btn{
-  padding:9px 20px;border-radius:4px;
-  font-size:14px;font-weight:700;cursor:pointer;border:none;
-  transition:all .15s;font-family:Arial,sans-serif;
-}
-.btn-primary{background:var(--orange);color:#fff}
-.btn-primary:hover{background:#c75b00}
-.btn-sec{background:#fff;color:var(--text);border:2px solid var(--border)}
-.btn-sec:hover{border-color:var(--orange);color:var(--orange)}
-
-/* ===== FOOTER ===== */
-footer{
-  background:#333;color:#aaa;text-align:center;
-  padding:14px;font-size:13px;margin-top:40px;
-}
-footer code{color:var(--orange);background:#444;padding:1px 6px;border-radius:3px}
-
-/* ===== RESPONSIVE ===== */
-@media(max-width:700px){
-  #sidebar{position:fixed;left:-var(--sidebar-w);width:var(--sidebar-w);z-index:500;transition:left .2s}
-  #sidebar.open{left:0}
-  #content{padding:14px}
-  #topbar .brand{font-size:1.1rem}
+.al{color:#ffcb6b}
+/* output */
+.ol{display:inline-block;background:#2e7d32;color:#fff;font-size:11px;font-weight:700;
+  padding:3px 9px;border-radius:3px 3px 0 0;letter-spacing:.4px}
+.ob{background:#f1f8e9;border:1px solid #a5d6a7;border-radius:0 4px 4px 4px;
+  padding:11px 14px;font-family:'Courier New',monospace;font-size:13.5px;
+  color:#1b5e20;line-height:1.7;margin-bottom:12px}
+/* table */
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}
+th{background:var(--orange);color:#fff;padding:8px 11px;text-align:left}
+td{padding:7px 11px;border-bottom:1px solid #eee}
+tr:nth-child(even) td{background:#fafafa}
+tr:hover td{background:#fff8f0}
+/* diagram */
+.dg{background:#fafafa;border:2px dashed #ccc;border-radius:4px;padding:14px;
+  margin:10px 0;text-align:center;overflow-x:auto}
+.dg-t{font-size:11.5px;color:#888;font-weight:700;margin-bottom:10px;
+  text-transform:uppercase;letter-spacing:.4px}
+.dg svg{max-width:100%;height:auto}
+/* steps */
+.step{display:flex;gap:11px;margin-bottom:11px}
+.sn{background:var(--orange);color:#fff;width:24px;height:24px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-weight:700;font-size:11.5px;flex-shrink:0;margin-top:3px}
+/* nav btns */
+.nbs{display:flex;gap:10px;margin-top:18px;padding-top:14px;border-top:1px solid #ddd;flex-wrap:wrap}
+.btn{padding:8px 18px;border-radius:3px;font-size:13.5px;font-weight:700;
+  cursor:pointer;border:none;font-family:Arial,sans-serif}
+.bp{background:var(--orange);color:#fff}.bp:hover{background:#c75b00}
+.bs{background:#fff;color:#333;border:2px solid #ccc}.bs:hover{border-color:var(--orange);color:var(--orange)}
+/* footer */
+footer{background:#333;color:#aaa;text-align:center;padding:12px;font-size:13px;margin-top:30px}
+footer code{color:var(--orange);background:#444;padding:1px 5px;border-radius:2px}
+@media(max-width:680px){
+  #nav{display:none}
+  #ct{padding:12px}
 }
 </style>
 </head>
 <body>
-
-<!-- TOP BAR -->
-<header id="topbar">
+<header id="hdr">
   <div class="brand">☕ Java<span>Easy</span></div>
-  <div id="search-box">
-    <span id="search-icon">🔍</span>
-    <input type="text" id="searchInput" placeholder="Search topics... e.g. loops, OOP, arrays"/>
-    <div id="search-drop"></div>
+  <div id="sb">
+    <span class="si">🔍</span>
+    <input id="sin" type="text" placeholder="Search topics... e.g. JVM, OOP, HashMap"/>
+    <div id="sdrop"></div>
   </div>
-  <div id="topbar-right">For Beginners 🚀</div>
+  <span style="color:rgba(255,255,255,.7);font-size:13px;white-space:nowrap">For Beginners 🚀</span>
 </header>
 
-<!-- MAIN WRAP -->
 <div id="wrap">
-
-  <!-- SIDEBAR -->
-  <aside id="sidebar">
-    <div class="sb-head">📚 All Topics</div>
-    <nav id="topicNav"></nav>
-  </aside>
-
-  <!-- CONTENT -->
-  <div id="content">
-
-    <!-- WELCOME -->
-    <div id="welcome">
-      <div class="welcome-top">
-        <h1>☕ Learn Java — Step by Step</h1>
-        <p>Simple words. Real examples. Diagrams. Perfect for absolute beginners!</p>
-        <div class="welcome-stats">
-          <div class="ws"><big id="totalCount">0</big><small>Topics</small></div>
-          <div class="ws"><big>100+</big><small>Code Examples</small></div>
-          <div class="ws"><big>FREE</big><small>Forever</small></div>
-          <div class="ws"><big>🔍</big><small>Searchable</small></div>
-        </div>
+<aside id="nav">
+  <div class="nb">📚 All Topics</div>
+  <div id="navlist"></div>
+</aside>
+<div id="ct">
+  <div id="wp">
+    <div class="wh">
+      <h1>☕ Learn Java — Deep &amp; Simple</h1>
+      <p>Every topic explained with real examples, diagrams, programs &amp; interview questions — just like JMSE!</p>
+      <div class="wstats">
+        <div class="ws"><big id="tc2">0</big><small>Topics</small></div>
+        <div class="ws"><big>200+</big><small>Programs</small></div>
+        <div class="ws"><big>50+</big><small>Diagrams</small></div>
+        <div class="ws"><big>FREE</big><small>Forever</small></div>
       </div>
-      <p style="margin-bottom:14px;color:#555;font-size:14px">👇 Click any topic to start. Start from <strong>Topic 1</strong> if you are a complete beginner!</p>
-      <div class="topic-cards" id="topicCards"></div>
     </div>
-
-    <!-- TOPIC PAGE -->
-    <div id="topic-page"></div>
-
-  </div><!-- end content -->
-</div><!-- end wrap -->
-
-<footer>
-  ☕ JavaEasy &nbsp;·&nbsp; To add a new topic: open <code>topics</code> array in this file and follow the same pattern &nbsp;·&nbsp; Works offline — no internet needed
-</footer>
+    <p style="color:#555;margin-bottom:12px">👇 Click any topic to start learning. Beginners start from Topic 1!</p>
+    <div class="wcards" id="wg"></div>
+  </div>
+  <div id="tp"></div>
+</div>
+</div>
+<footer>☕ JavaEasy · Add new topics in the TOPICS array · Works offline · <code>index.html</code></footer>
 
 <script>
-/* =============================================================
-   TOPICS DATA
-   HOW TO ADD A NEW TOPIC:
-   1. Copy one topic object below
-   2. Change id, num, title, icon, cat, shortDesc
-   3. Write content() function using the helper tags
-   4. Add to TOPICS array
-   5. Done! Sidebar & search update automatically ✅
-   ============================================================= */
+/* =====================================================
+   ADD NEW TOPIC: copy one object, change id/num/title/icon/cat/shortDesc/content()
+   ===================================================== */
 
-const TOPICS = [
+const T=[
 
-/* ────────────────── BEGINNER ────────────────── */
-{
-  id:'t1', num:1, title:'What is Java?', icon:'☕', cat:'Beginner',
-  shortDesc:'Introduction — what Java is, where it is used, how it works',
-  content(){return `
-<div class="topic-hdr" data-icon="☕">
-  <div class="t-badge">Topic 01 · Beginner</div>
-  <h1>What is Java?</h1>
-  <p>Your very first step into the world of programming!</p>
+{id:'t1',num:1,title:'JDK, JRE and JVM',icon:'⚙️',cat:'Core Basics',
+shortDesc:'JDK vs JRE vs JVM — differences, roles, JIT compiler explained with diagrams',
+content:()=>`
+<div class="th" data-icon="⚙️">
+  <div class="tbadge">Topic 01 · Core Basics</div>
+  <h1>JDK, JRE and JVM</h1>
+  <p>The most important foundation — understand how Java actually works!</p>
 </div>
 
-<div class="section sec-orange">
-  <div class="section-head">🤔 What is Java?</div>
-  <div class="section-body">
-    <p>Java is a <strong>programming language</strong>. It lets you give instructions to a computer. Just like you use English to talk to people, you use Java to talk to computers!</p>
-    <p>Java was created in <strong>1995</strong> by James Gosling at Sun Microsystems. Today it is used by <strong>millions of developers</strong> around the world.</p>
-    <div class="analogy"><b>💡 Think of it like this:</b>A recipe is a set of instructions to make food. Java is like a recipe — but for computers! You write the steps, the computer follows them exactly.</div>
-  </div>
+<div class="sec or"><div class="sh">⚙️ What are JDK, JRE and JVM?</div><div class="sb2">
+<p>Before writing a single Java program you must understand these 3 things. Every Java developer is asked this in interviews!</p>
+<div class="dg"><div class="dg-t">JDK contains JRE, JRE contains JVM</div>
+<svg viewBox="0 0 600 200" xmlns="http://www.w3.org/2000/svg">
+  <rect x="10" y="10" width="580" height="180" rx="10" fill="#fff3e8" stroke="#e8690b" stroke-width="2.5"/>
+  <text x="300" y="35" text-anchor="middle" fill="#e8690b" font-family="Arial" font-weight="700" font-size="15">JDK — Java Development Kit</text>
+  <text x="300" y="52" text-anchor="middle" fill="#888" font-family="Arial" font-size="11">(compiler javac + debugger + tools)</text>
+  <rect x="40" y="62" width="520" height="115" rx="8" fill="#e8f0fe" stroke="#1565c0" stroke-width="2"/>
+  <text x="300" y="84" text-anchor="middle" fill="#1565c0" font-family="Arial" font-weight="700" font-size="14">JRE — Java Runtime Environment</text>
+  <text x="300" y="100" text-anchor="middle" fill="#888" font-family="Arial" font-size="11">(class libraries rt.jar + other files)</text>
+  <rect x="80" y="108" width="440" height="60" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+  <text x="300" y="132" text-anchor="middle" fill="#2e7d32" font-family="Arial" font-weight="700" font-size="14">JVM — Java Virtual Machine</text>
+  <text x="300" y="150" text-anchor="middle" fill="#555" font-family="Arial" font-size="11">Converts bytecode → machine code · Runs on every OS</text>
+</svg>
+</div>
+</div></div>
+
+<div class="sec bl"><div class="sh">📊 JDK vs JRE vs JVM — Differences Table</div><div class="sb2">
+<table>
+  <tr><th>Feature</th><th>JDK</th><th>JRE</th><th>JVM</th></tr>
+  <tr><td>Full Form</td><td>Java Development Kit</td><td>Java Runtime Environment</td><td>Java Virtual Machine</td></tr>
+  <tr><td>Purpose</td><td>DEVELOP Java programs</td><td>RUN Java programs</td><td>EXECUTE bytecode</td></tr>
+  <tr><td>Contains</td><td>JRE + Compiler + Debugger</td><td>JVM + Class Libraries</td><td>Just the virtual machine</td></tr>
+  <tr><td>Who needs it?</td><td>Developers (writing code)</td><td>End users (running apps)</td><td>Part of JRE</td></tr>
+  <tr><td>Can compile?</td><td>✅ Yes</td><td>❌ No</td><td>❌ No</td></tr>
+  <tr><td>Formula</td><td>JDK = JRE + Dev Tools</td><td>JRE = JVM + Libraries</td><td>Core engine</td></tr>
+</table>
+<div class="note"><b>💡 Simple Rule:</b>If you want to <strong>write &amp; run</strong> Java → install JDK. If you only want to <strong>run</strong> a Java app → install JRE.</div>
+</div></div>
+
+<div class="sec gr"><div class="sh">🔄 How Java Code Runs — Step by Step</div><div class="sb2">
+<div class="dg"><div class="dg-t">Complete journey: .java → .class → machine code → output</div>
+<svg viewBox="0 0 700 130" xmlns="http://www.w3.org/2000/svg">
+  <defs><marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0L0,6L8,3z" fill="#888"/></marker></defs>
+  <rect x="5" y="30" width="120" height="65" rx="6" fill="#fff3e8" stroke="#e8690b" stroke-width="2"/>
+  <text x="65" y="56" text-anchor="middle" fill="#e8690b" font-family="Arial" font-weight="700" font-size="12">Step 1</text>
+  <text x="65" y="72" text-anchor="middle" fill="#333" font-family="Courier New" font-size="11">Hello.java</text>
+  <text x="65" y="88" text-anchor="middle" fill="#888" font-family="Arial" font-size="10">You write this</text>
+  <line x1="130" y1="62" x2="158" y2="62" stroke="#888" stroke-width="2" marker-end="url(#a)"/>
+  <text x="143" y="54" text-anchor="middle" fill="#888" font-family="Arial" font-size="10">javac</text>
+  <rect x="160" y="30" width="120" height="65" rx="6" fill="#e8f0fe" stroke="#1565c0" stroke-width="2"/>
+  <text x="220" y="56" text-anchor="middle" fill="#1565c0" font-family="Arial" font-weight="700" font-size="12">Step 2</text>
+  <text x="220" y="72" text-anchor="middle" fill="#333" font-family="Courier New" font-size="11">Hello.class</text>
+  <text x="220" y="88" text-anchor="middle" fill="#888" font-family="Arial" font-size="10">Bytecode (JDK)</text>
+  <line x1="285" y1="62" x2="313" y2="62" stroke="#888" stroke-width="2" marker-end="url(#a)"/>
+  <text x="299" y="54" text-anchor="middle" fill="#888" font-family="Arial" font-size="10">JVM</text>
+  <rect x="315" y="20" width="175" height="85" rx="6" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+  <text x="402" y="43" text-anchor="middle" fill="#2e7d32" font-family="Arial" font-weight="700" font-size="12">Step 3 — JVM</text>
+  <text x="402" y="59" text-anchor="middle" fill="#333" font-family="Arial" font-size="10">Class Loader loads .class</text>
+  <text x="402" y="74" text-anchor="middle" fill="#333" font-family="Arial" font-size="10">Bytecode Verifier checks</text>
+  <text x="402" y="89" text-anchor="middle" fill="#333" font-family="Arial" font-size="10">JIT Compiler → machine code</text>
+  <line x1="494" y1="62" x2="522" y2="62" stroke="#888" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="524" y="30" width="130" height="65" rx="6" fill="#fce4ec" stroke="#e91e63" stroke-width="2"/>
+  <text x="589" y="56" text-anchor="middle" fill="#e91e63" font-family="Arial" font-weight="700" font-size="12">Step 4</text>
+  <text x="589" y="72" text-anchor="middle" fill="#333" font-family="Arial" font-size="11">OUTPUT!</text>
+  <text x="589" y="88" text-anchor="middle" fill="#888" font-family="Arial" font-size="10">Shown on screen</text>
+</svg>
+</div>
+<div class="imp"><b>🔥 Interview Question: What is JIT Compiler?</b>JIT = Just In Time Compiler. It is part of JVM. Instead of interpreting bytecode line by line (slow), JIT compiles entire methods to native machine code at runtime for much faster execution.</div>
+</div></div>
+
+<div class="sec pu"><div class="sh">🎯 Interview Questions — JDK JRE JVM</div><div class="sb2">
+<h3>Q1. What is difference between JDK, JRE and JVM?</h3>
+<p><strong>JDK</strong> is needed to develop Java programs — it contains compiler (javac), debugger and JRE.<br>
+<strong>JRE</strong> is needed to run Java programs — it contains JVM and class libraries.<br>
+<strong>JVM</strong> is the engine that actually runs bytecode — it converts bytecode to machine-specific code.</p>
+<h3>Q2. Is JVM platform independent?</h3>
+<p><strong>No.</strong> JVM itself is platform dependent — there is a different JVM for Windows, Mac, Linux. But Java programs (bytecode) are platform independent because every OS has its own JVM that can read the same bytecode.</p>
+<h3>Q3. What is JIT Compiler? Why is it important?</h3>
+<p>JIT (Just In Time) Compiler converts frequently used bytecode methods into native machine code, caching the result. This makes Java programs run much faster after the first execution.</p>
+<h3>Q4. Can we run a Java program without JDK?</h3>
+<p><strong>Yes!</strong> You only need JRE to run. JDK is needed only for development (writing+compiling). End users just need JRE installed.</p>
+</div></div>
+`},
+
+{id:'t2',num:2,title:'First Java Program',icon:'👋',cat:'Core Basics',
+shortDesc:'Write Hello World — understand every line, class, main method, println',
+content:()=>`
+<div class="th" data-icon="👋">
+  <div class="tbadge">Topic 02 · Core Basics</div>
+  <h1>First Java Program — Hello World</h1>
+  <p>The starting point of every Java developer's journey!</p>
 </div>
 
-<div class="section sec-green">
-  <div class="section-head">🌍 Where is Java Used? (Real World)</div>
-  <div class="section-body">
-    <div class="rw"><b>🌐 Real World Examples — Java is everywhere!</b>
-      <ul>
-        <li>📱 <strong>Android Apps</strong> — Most Android apps are built with Java</li>
-        <li>🏦 <strong>Bank Software</strong> — ATMs and internet banking use Java</li>
-        <li>🛒 <strong>Shopping Sites</strong> — Amazon, Flipkart use Java on their servers</li>
-        <li>🎮 <strong>Minecraft</strong> — The famous game was originally written in Java!</li>
-        <li>🚀 <strong>NASA</strong> — Space mission software uses Java</li>
-        <li>📺 <strong>Smart TVs</strong> — Many TV apps run on Java</li>
-      </ul>
-    </div>
-  </div>
-</div>
-
-<div class="section sec-blue">
-  <div class="section-head">⚙️ How Java Works — Step by Step</div>
-  <div class="section-body">
-    <p>Java has a superpower: <strong>"Write Once, Run Anywhere"</strong> — the same code runs on Windows, Mac, Android, Linux!</p>
-    <div class="diagram">
-      <div class="diagram-title">Journey of Java Code — from you to screen</div>
-      <svg viewBox="0 0 700 120" xmlns="http://www.w3.org/2000/svg">
-        <defs><marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0L0,6L8,3z" fill="#888"/></marker></defs>
-        <rect x="5" y="30" width="140" height="60" rx="8" fill="#fff3e8" stroke="#e8690b" stroke-width="2"/>
-        <text x="75" y="56" text-anchor="middle" fill="#e8690b" font-family="Arial" font-weight="700" font-size="12">YOU WRITE</text>
-        <text x="75" y="74" text-anchor="middle" fill="#555" font-family="Courier New" font-size="11">Hello.java</text>
-        <line x1="150" y1="60" x2="182" y2="60" stroke="#888" stroke-width="2" marker-end="url(#ar)"/>
-        <text x="166" y="52" text-anchor="middle" fill="#888" font-family="Arial" font-size="10">javac</text>
-        <rect x="184" y="30" width="140" height="60" rx="8" fill="#e3f0ff" stroke="#1565c0" stroke-width="2"/>
-        <text x="254" y="56" text-anchor="middle" fill="#1565c0" font-family="Arial" font-weight="700" font-size="12">COMPILER</text>
-        <text x="254" y="74" text-anchor="middle" fill="#555" font-family="Courier New" font-size="11">Hello.class</text>
-        <line x1="328" y1="60" x2="360" y2="60" stroke="#888" stroke-width="2" marker-end="url(#ar)"/>
-        <text x="344" y="52" text-anchor="middle" fill="#888" font-family="Arial" font-size="10">JVM</text>
-        <rect x="362" y="30" width="170" height="60" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
-        <text x="447" y="52" text-anchor="middle" fill="#2e7d32" font-family="Arial" font-weight="700" font-size="12">JVM RUNS IT</text>
-        <text x="447" y="68" text-anchor="middle" fill="#555" font-family="Arial" font-size="10">Windows / Mac / Linux</text>
-        <text x="447" y="82" text-anchor="middle" fill="#555" font-family="Arial" font-size="10">Android — works everywhere!</text>
-        <line x1="536" y1="60" x2="568" y2="60" stroke="#888" stroke-width="2" marker-end="url(#ar)"/>
-        <rect x="570" y="30" width="120" height="60" rx="8" fill="#ffebee" stroke="#c62828" stroke-width="2"/>
-        <text x="630" y="56" text-anchor="middle" fill="#c62828" font-family="Arial" font-weight="700" font-size="12">OUTPUT!</text>
-        <text x="630" y="74" text-anchor="middle" fill="#555" font-family="Courier New" font-size="11">Hello World!</text>
-      </svg>
-    </div>
-    <div class="note"><b>💡 What is JVM?</b>JVM = Java Virtual Machine. It reads your compiled Java code and runs it on ANY computer. Every device has its own JVM, so Java works everywhere!</div>
-  </div>
-</div>
-
-<div class="section sec-purple">
-  <div class="section-head">✨ Why Learn Java?</div>
-  <div class="section-body">
-    <table class="nice">
-      <tr><th>Reason</th><th>Details</th></tr>
-      <tr><td>🔥 Most Popular Language</td><td>Millions of jobs need Java worldwide</td></tr>
-      <tr><td>📱 Works Everywhere</td><td>Windows, Mac, Android, Linux — all work</td></tr>
-      <tr><td>💰 High Salary</td><td>Java developers earn very well</td></tr>
-      <tr><td>🛡️ Safe & Reliable</td><td>Banks and governments trust Java</td></tr>
-      <tr><td>📚 Easy to Learn</td><td>Great first language for beginners</td></tr>
-    </table>
-  </div>
-</div>
-`}},
-
-/* ────────────────── */
-{
-  id:'t2', num:2, title:'First Java Program', icon:'👋', cat:'Beginner',
-  shortDesc:'Write Hello World — understand every single line of code',
-  content(){return `
-<div class="topic-hdr" data-icon="👋">
-  <div class="t-badge">Topic 02 · Beginner</div>
-  <h1>Your First Java Program</h1>
-  <p>Let's write your very first Java program — Hello World! 🎉</p>
-</div>
-
-<div class="section sec-orange">
-  <div class="section-head">📝 The Hello World Program</div>
-  <div class="section-body">
-    <p>Every programmer starts with <strong>"Hello World"</strong> — a program that simply shows text on screen.</p>
-    <div class="code-wrap">
-      <div class="code-label">Java Code</div>
-      <pre><span class="kw">public class</span> <span class="cls">HelloWorld</span> {
-
+<div class="sec or"><div class="sh">📝 The Hello World Program</div><div class="sb2">
+<div class="cl">Java Program</div>
+<pre><span class="kw">public class</span> <span class="cls">HelloWorld</span> {
     <span class="kw">public static void</span> <span class="fn">main</span>(<span class="cls">String</span>[] args) {
-
         <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Hello World!"</span>);
-
     }
 }</pre>
-    </div>
-    <div class="out-wrap">
-      <div class="out-label">▶ Output</div>
-      <div class="out-box">Hello World!</div>
-    </div>
-  </div>
-</div>
+<div class="ol">Output</div>
+<div class="ob">Hello World!</div>
+</div></div>
 
-<div class="section sec-blue">
-  <div class="section-head">🔍 Line-by-Line Explanation</div>
-  <div class="section-body">
-    <div class="steps">
-      <div class="step"><div class="step-n">1</div><div class="step-c"><strong><code>public class HelloWorld</code></strong><br/>Every Java program lives inside a <strong>class</strong>. Think of it as a container. The name <code>HelloWorld</code> must match the filename <strong>HelloWorld.java</strong> exactly.</div></div>
-      <div class="step"><div class="step-n">2</div><div class="step-c"><strong><code>public static void main(String[] args)</code></strong><br/>This is the <strong>main method</strong> — the starting point. When you run a Java program, it ALWAYS starts here. Write this exactly every time.</div></div>
-      <div class="step"><div class="step-n">3</div><div class="step-c"><strong><code>System.out.println("Hello World!");</code></strong><br/><code>println</code> = "print line". Whatever you put in quotes <code>""</code> will appear on screen.</div></div>
-      <div class="step"><div class="step-n">4</div><div class="step-c"><strong>Curly braces <code>{ }</code></strong><br/>These wrap the inside of a class or method. Opening <code>{</code> and closing <code>}</code> must always match.</div></div>
-    </div>
-    <div class="analogy"><b>💡 House Analogy:</b>
-      🏠 <strong>class</strong> = the house &nbsp;|&nbsp;
-      🚪 <strong>main</strong> = front door (entry point) &nbsp;|&nbsp;
-      📢 <strong>println</strong> = a speaker that announces something
-    </div>
-  </div>
-</div>
+<div class="sec bl"><div class="sh">🔍 Every Word Explained</div><div class="sb2">
+<table>
+  <tr><th>Keyword</th><th>Meaning</th><th>Can we change it?</th></tr>
+  <tr><td><code>public</code></td><td>Access modifier — visible everywhere</td><td>Can use other modifiers</td></tr>
+  <tr><td><code>class</code></td><td>Keyword to declare a class</td><td>❌ Must write class</td></tr>
+  <tr><td><code>HelloWorld</code></td><td>Name of the class</td><td>✅ Any name (match filename!)</td></tr>
+  <tr><td><code>static</code></td><td>Method belongs to class, not object</td><td>❌ main must be static</td></tr>
+  <tr><td><code>void</code></td><td>main returns nothing</td><td>❌ Must be void</td></tr>
+  <tr><td><code>main</code></td><td>JVM looks for this to start</td><td>❌ Must be main</td></tr>
+  <tr><td><code>String[] args</code></td><td>Command-line arguments array</td><td>Name can change, type can't</td></tr>
+  <tr><td><code>System.out.println</code></td><td>Print text + new line</td><td>✅ Use print for no new line</td></tr>
+</table>
+<div class="imp"><b>🔥 Interview Q: Why is main() static?</b>Because JVM calls main() <strong>before creating any object</strong>. Static methods can be called without creating an object, so JVM can call main() directly using class name.</div>
+</div></div>
 
-<div class="section sec-red">
-  <div class="section-head">⚠️ Important Rules — Never Forget!</div>
-  <div class="section-body">
-    <table class="nice">
-      <tr><th>Rule</th><th>Correct ✅</th><th>Wrong ❌</th></tr>
-      <tr><td>Every line ends with <code>;</code></td><td><code>println("Hi");</code></td><td><code>println("Hi")</code></td></tr>
-      <tr><td>File name = class name</td><td>File: <code>Hello.java</code> → Class: <code>Hello</code></td><td>File: <code>hello.java</code> → Class: <code>Hello</code></td></tr>
-      <tr><td>Case sensitive</td><td><code>System.out.println</code></td><td><code>system.out.Println</code></td></tr>
-      <tr><td>String text needs double quotes</td><td><code>"Hello"</code></td><td><code>'Hello'</code></td></tr>
-    </table>
-    <div class="warn"><b>⚠️ Java is Case Sensitive!</b><code>System</code> and <code>system</code> are completely different. Always use correct capitalization!</div>
-  </div>
-</div>
-
-<div class="section sec-green">
-  <div class="section-head">💬 Comments in Java</div>
-  <div class="section-body">
-    <p>Comments are notes you write for yourself — Java completely <strong>ignores</strong> them. They help explain your code.</p>
-    <div class="code-wrap">
-      <div class="code-label">Java Code</div>
-      <pre><span class="kw">public class</span> <span class="cls">Comments</span> {
+<div class="sec gr"><div class="sh">💻 println vs print vs printf</div><div class="sb2">
+<div class="cl">Java Program</div>
+<pre><span class="kw">public class</span> <span class="cls">PrintDemo</span> {
     <span class="kw">public static void</span> <span class="fn">main</span>(<span class="cls">String</span>[] args) {
 
-        <span class="cmt">// This is a single-line comment — Java skips this</span>
+        <span class="cmt">// println — prints and moves to next line</span>
+        <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Line 1"</span>);
+        <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Line 2"</span>);
 
-        <span class="cmt">/* This is a multi-line comment.
-           You can write many lines here.
-           Java ignores all of this! */</span>
+        <span class="cmt">// print — stays on same line</span>
+        <span class="cls">System</span>.out.<span class="fn">print</span>(<span class="str">"Hello "</span>);
+        <span class="cls">System</span>.out.<span class="fn">print</span>(<span class="str">"World"</span>);
+        <span class="cls">System</span>.out.<span class="fn">println</span>(); <span class="cmt">// just a new line</span>
 
-        <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Only this line prints!"</span>);
+        <span class="cmt">// printf — formatted output</span>
+        <span class="cls">System</span>.out.<span class="fn">printf</span>(<span class="str">"Name: %s, Age: %d, Marks: %.2f%n"</span>,
+                          <span class="str">"Rahul"</span>, <span class="num">20</span>, <span class="num">95.678</span>);
     }
 }</pre>
-    </div>
-    <div class="out-wrap">
-      <div class="out-label">▶ Output</div>
-      <div class="out-box">Only this line prints!</div>
-    </div>
-  </div>
-</div>
-`}},
+<div class="ol">Output</div>
+<div class="ob">Line 1<br>Line 2<br>Hello World<br>Name: Rahul, Age: 20, Marks: 95.68</div>
+</div></div>
 
-/* ────────────────── */
-{
-  id:'t3', num:3, title:'Variables & Data Types', icon:'📦', cat:'Beginner',
-  shortDesc:'Store information using variables — int, String, double, boolean',
-  content(){return `
-<div class="topic-hdr" data-icon="📦">
-  <div class="t-badge">Topic 03 · Beginner</div>
+<div class="sec rd"><div class="sh">⚠️ Common Mistakes Beginners Make</div><div class="sb2">
+<table>
+  <tr><th>Mistake</th><th>Wrong ❌</th><th>Correct ✅</th></tr>
+  <tr><td>Semicolon missing</td><td><code>println("Hi")</code></td><td><code>println("Hi");</code></td></tr>
+  <tr><td>Wrong quotes</td><td><code>println('Hi')</code></td><td><code>println("Hi");</code></td></tr>
+  <tr><td>Case wrong</td><td><code>system.out.println</code></td><td><code>System.out.println</code></td></tr>
+  <tr><td>File name mismatch</td><td>File: <code>hello.java</code> Class: <code>Hello</code></td><td>File: <code>Hello.java</code> Class: <code>Hello</code></td></tr>
+  <tr><td>Wrong main signature</td><td><code>public void main()</code></td><td><code>public static void main(String[] args)</code></td></tr>
+</table>
+</div></div>
+
+<div class="sec pu"><div class="sh">🎯 Interview Questions</div><div class="sb2">
+<h3>Q1. What is the output of System.out.println()?</h3>
+<p>It prints an empty line (just a newline character).</p>
+<h3>Q2. Can we have multiple classes in one .java file?</h3>
+<p><strong>Yes</strong>, but only ONE class can be <code>public</code>, and the file name must match that public class name.</p>
+<h3>Q3. What happens if we don't write main() method?</h3>
+<p>You get a runtime error: <code>Main method not found in class HelloWorld</code></p>
+</div></div>
+`},
+
+{id:'t3',num:3,title:'Variables & Data Types',icon:'📦',cat:'Core Basics',
+shortDesc:'All Java data types — primitive vs non-primitive, type casting, scope',
+content:()=>`
+<div class="th" data-icon="📦">
+  <div class="tbadge">Topic 03 · Core Basics</div>
   <h1>Variables &amp; Data Types</h1>
-  <p>Variables are containers that store information in your program.</p>
+  <p>Store, manage and work with all kinds of data in Java!</p>
 </div>
 
-<div class="section sec-orange">
-  <div class="section-head">📦 What is a Variable?</div>
-  <div class="section-body">
-    <p>A <strong>variable</strong> is like a labeled box that holds a value. You name the box and put something inside it.</p>
-    <div class="analogy"><b>💡 School Bag Analogy:</b>Your school bag has pockets. One pocket holds pens (<em>int pencils = 5</em>), another holds your name card (<em>String name = "Raj"</em>). Each pocket (variable) has a label (name) and holds something specific.</div>
-    <div class="diagram">
-      <div class="diagram-title">Variables are labeled storage boxes</div>
-      <svg viewBox="0 0 620 120" xmlns="http://www.w3.org/2000/svg">
-        <rect x="5" y="25" width="130" height="70" rx="8" fill="#e3f0ff" stroke="#1565c0" stroke-width="2"/>
-        <rect x="5" y="25" width="130" height="28" rx="8" fill="#1565c0"/>
-        <rect x="5" y="43" width="130" height="10" fill="#1565c0"/>
-        <text x="70" y="44" text-anchor="middle" fill="#fff" font-family="Courier New" font-size="12">int age</text>
-        <text x="70" y="78" text-anchor="middle" fill="#1565c0" font-family="Courier New" font-weight="700" font-size="22">25</text>
-
-        <rect x="155" y="25" width="170" height="70" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
-        <rect x="155" y="25" width="170" height="28" rx="8" fill="#2e7d32"/>
-        <rect x="155" y="43" width="170" height="10" fill="#2e7d32"/>
-        <text x="240" y="44" text-anchor="middle" fill="#fff" font-family="Courier New" font-size="12">String name</text>
-        <text x="240" y="78" text-anchor="middle" fill="#2e7d32" font-family="Courier New" font-weight="700" font-size="14">"Rahul Kumar"</text>
-
-        <rect x="345" y="25" width="150" height="70" rx="8" fill="#fff8e1" stroke="#f9a825" stroke-width="2"/>
-        <rect x="345" y="25" width="150" height="28" rx="8" fill="#f9a825"/>
-        <rect x="345" y="43" width="150" height="10" fill="#f9a825"/>
-        <text x="420" y="44" text-anchor="middle" fill="#fff" font-family="Courier New" font-size="12">double price</text>
-        <text x="420" y="78" text-anchor="middle" fill="#e65100" font-family="Courier New" font-weight="700" font-size="20">99.99</text>
-
-        <rect x="515" y="25" width="100" height="70" rx="8" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="2"/>
-        <rect x="515" y="25" width="100" height="28" rx="8" fill="#6a1b9a"/>
-        <rect x="515" y="43" width="100" height="10" fill="#6a1b9a"/>
-        <text x="565" y="44" text-anchor="middle" fill="#fff" font-family="Courier New" font-size="10">boolean on</text>
-        <text x="565" y="78" text-anchor="middle" fill="#6a1b9a" font-family="Courier New" font-weight="700" font-size="14">true</text>
-      </svg>
-    </div>
-  </div>
+<div class="sec or"><div class="sh">📦 What is a Variable?</div><div class="sb2">
+<p>A variable is a <strong>named memory location</strong> that stores a value. You can read it, change it, and use it anywhere in your program.</p>
+<div class="ana"><b>💡 Real Life: Think of it as a named box in a warehouse</b>The warehouse (RAM) has thousands of boxes. Each box has a label (variable name), a type (what it can hold), and a value (what's inside). <code>int age = 25</code> = box labeled "age", holds whole numbers, currently holds 25.</div>
+<div class="dg"><div class="dg-t">Variable = Name + Type + Value stored in RAM</div>
+<svg viewBox="0 0 620 110" xmlns="http://www.w3.org/2000/svg">
+  <rect x="5" y="20" width="130" height="70" rx="6" fill="#e8f0fe" stroke="#1565c0" stroke-width="2"/>
+  <rect x="5" y="20" width="130" height="26" rx="6" fill="#1565c0"/>
+  <rect x="5" y="36" width="130" height="10" fill="#1565c0"/>
+  <text x="70" y="37" text-anchor="middle" fill="#fff" font-family="Courier New" font-size="11">int age</text>
+  <text x="70" y="68" text-anchor="middle" fill="#1565c0" font-family="Courier New" font-weight="700" font-size="22">25</text>
+  <text x="70" y="100" text-anchor="middle" fill="#888" font-family="Arial" font-size="10">4 bytes in RAM</text>
+  <rect x="155" y="20" width="160" height="70" rx="6" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+  <rect x="155" y="20" width="160" height="26" rx="6" fill="#2e7d32"/>
+  <rect x="155" y="36" width="160" height="10" fill="#2e7d32"/>
+  <text x="235" y="37" text-anchor="middle" fill="#fff" font-family="Courier New" font-size="11">String name</text>
+  <text x="235" y="68" text-anchor="middle" fill="#2e7d32" font-family="Courier New" font-weight="700" font-size="13">"Rahul Kumar"</text>
+  <text x="235" y="100" text-anchor="middle" fill="#888" font-family="Arial" font-size="10">heap memory</text>
+  <rect x="335" y="20" width="140" height="70" rx="6" fill="#fff8e1" stroke="#f9a825" stroke-width="2"/>
+  <rect x="335" y="20" width="140" height="26" rx="6" fill="#f9a825"/>
+  <rect x="335" y="36" width="140" height="10" fill="#f9a825"/>
+  <text x="405" y="37" text-anchor="middle" fill="#fff" font-family="Courier New" font-size="11">double price</text>
+  <text x="405" y="68" text-anchor="middle" fill="#e65100" font-family="Courier New" font-weight="700" font-size="20">99.99</text>
+  <text x="405" y="100" text-anchor="middle" fill="#888" font-family="Arial" font-size="10">8 bytes in RAM</text>
+  <rect x="495" y="20" width="120" height="70" rx="6" fill="#fce4ec" stroke="#e91e63" stroke-width="2"/>
+  <rect x="495" y="20" width="120" height="26" rx="6" fill="#e91e63"/>
+  <rect x="495" y="36" width="120" height="10" fill="#e91e63"/>
+  <text x="555" y="37" text-anchor="middle" fill="#fff" font-family="Courier New" font-size="10">boolean flag</text>
+  <text x="555" y="68" text-anchor="middle" fill="#e91e63" font-family="Courier New" font-weight="700" font-size="18">true</text>
+  <text x="555" y="100" text-anchor="middle" fill="#888" font-family="Arial" font-size="10">1 bit in RAM</text>
+</svg>
 </div>
+</div></div>
 
-<div class="section sec-blue">
-  <div class="section-head">📊 Java's Main Data Types</div>
-  <div class="section-body">
-    <table class="nice">
-      <tr><th>Type</th><th>Stores</th><th>Example</th><th>Memory</th></tr>
-      <tr><td><code>int</code></td><td>Whole numbers</td><td><code>int age = 25;</code></td><td>4 bytes</td></tr>
-      <tr><td><code>double</code></td><td>Decimal numbers</td><td><code>double price = 9.99;</code></td><td>8 bytes</td></tr>
-      <tr><td><code>String</code></td><td>Text / words</td><td><code>String name = "Raj";</code></td><td>varies</td></tr>
-      <tr><td><code>boolean</code></td><td>true or false only</td><td><code>boolean isOpen = true;</code></td><td>1 bit</td></tr>
-      <tr><td><code>char</code></td><td>One character</td><td><code>char grade = 'A';</code></td><td>2 bytes</td></tr>
-      <tr><td><code>long</code></td><td>Very big numbers</td><td><code>long pop = 1400000000L;</code></td><td>8 bytes</td></tr>
-    </table>
-    <div class="note"><b>💡 Note:</b><code>String</code> starts with capital S — it is a special class, not a primitive type!</div>
-  </div>
-</div>
+<div class="sec bl"><div class="sh">📊 All 8 Primitive Data Types</div><div class="sb2">
+<table>
+  <tr><th>Type</th><th>Size</th><th>Range</th><th>Default</th><th>Example</th></tr>
+  <tr><td><code>byte</code></td><td>1 byte</td><td>-128 to 127</td><td>0</td><td><code>byte b = 100;</code></td></tr>
+  <tr><td><code>short</code></td><td>2 bytes</td><td>-32768 to 32767</td><td>0</td><td><code>short s = 5000;</code></td></tr>
+  <tr><td><code>int</code></td><td>4 bytes</td><td>-2 billion to 2 billion</td><td>0</td><td><code>int n = 99999;</code></td></tr>
+  <tr><td><code>long</code></td><td>8 bytes</td><td>Very large numbers</td><td>0L</td><td><code>long l = 9999999999L;</code></td></tr>
+  <tr><td><code>float</code></td><td>4 bytes</td><td>7 decimal digits</td><td>0.0f</td><td><code>float f = 3.14f;</code></td></tr>
+  <tr><td><code>double</code></td><td>8 bytes</td><td>15 decimal digits</td><td>0.0d</td><td><code>double d = 3.14159;</code></td></tr>
+  <tr><td><code>char</code></td><td>2 bytes</td><td>0 to 65535 (Unicode)</td><td>'\u0000'</td><td><code>char c = 'A';</code></td></tr>
+  <tr><td><code>boolean</code></td><td>1 bit</td><td>true or false only</td><td>false</td><td><code>boolean ok = true;</code></td></tr>
+</table>
+<div class="note"><b>💡 Primitive vs Non-Primitive:</b>These 8 types are <strong>primitive</strong> (stored directly in stack memory). String, Array, Class etc are <strong>non-primitive</strong> (stored in heap, referenced from stack).</div>
+</div></div>
 
-<div class="section sec-green">
-  <div class="section-head">💻 Real Example — Online Shopping Cart</div>
-  <div class="section-body">
-    <div class="rw"><b>🛒 Real World: Flipkart / Amazon Shopping Cart</b>Every product, customer name, price — all stored in variables!</div>
-    <div class="code-wrap">
-      <div class="code-label">Java Code</div>
-      <pre><span class="kw">public class</span> <span class="cls">ShoppingCart</span> {
+<div class="sec gr"><div class="sh">💻 Programs — Variables in Action</div><div class="sb2">
+<div class="rw"><b>🏦 Real World Program 1: Bank Account Details</b></div>
+<div class="cl">Java Program</div>
+<pre><span class="kw">public class</span> <span class="cls">BankAccount</span> {
     <span class="kw">public static void</span> <span class="fn">main</span>(<span class="cls">String</span>[] args) {
+        <span class="cls">String</span>  holderName    = <span class="str">"Rahul Kumar"</span>;
+        <span class="kw">long</span>    accountNumber = <span class="num">1234567890123L</span>;
+        <span class="kw">double</span>  balance       = <span class="num">85750.50</span>;
+        <span class="kw">boolean</span> isActive      = <span class="kw">true</span>;
+        <span class="kw">char</span>    accountType   = <span class="str">'S'</span>; <span class="cmt">// S=Savings</span>
+        <span class="kw">int</span>     pin           = <span class="num">4521</span>;
 
-        <span class="cmt">// Customer info stored in variables</span>
-        <span class="cls">String</span>  customerName = <span class="str">"Rahul Kumar"</span>;
-        <span class="kw">int</span>     itemCount    = <span class="num">3</span>;
-        <span class="kw">double</span>  totalPrice   = <span class="num">1499.99</span>;
-        <span class="kw">boolean</span> isPremium    = <span class="kw">true</span>;
-        <span class="kw">char</span>    memberGrade  = <span class="str">'A'</span>;
-
-        <span class="cmt">// Print the cart summary</span>
-        <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Customer : "</span> + customerName);
-        <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Items    : "</span> + itemCount);
-        <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Total    : Rs. "</span> + totalPrice);
-        <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Premium  : "</span> + isPremium);
-        <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Grade    : "</span> + memberGrade);
+        <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"=== Bank Account ==="</span>);
+        <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Holder  : "</span> + holderName);
+        <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Account : "</span> + accountNumber);
+        <span class="cls">System</span>.out.<span class="fn">printf</span> (<span class="str">"Balance : Rs. %.2f%n"</span>, balance);
+        <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Type    : "</span> + accountType);
+        <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Active  : "</span> + isActive);
     }
 }</pre>
-    </div>
-    <div class="out-wrap">
-      <div class="out-label">▶ Output</div>
-      <div class="out-box">Customer : Rahul Kumar<br>Items    : 3<br>Total    : Rs. 1499.99<br>Premium  : true<br>Grade    : A</div>
-    </div>
-  </div>
-</div>
-`}},
+<div class="ol">Output</div>
+<div class="ob">=== Bank Account ===<br>Holder  : Rahul Kumar<br>Account : 1234567890123<br>Balance : Rs. 85750.50<br>Type    : S<br>Active  : true</div>
+</div></div>
 
-/* ────────────────── */
-{
-  id:'t4', num:4, title:'Operators', icon:'➕', cat:'Beginner',
-  shortDesc:'Math operators, comparison operators, logical operators in Java',
-  content(){return `
-<div class="topic-hdr" data-icon="➕">
-  <div class="t-badge">Topic 04 · Beginner</div>
-  <h1>Operators</h1>
-  <p>Do math, compare values, and combine conditions in Java!</p>
-</div>
-
-<div class="section sec-orange">
-  <div class="section-head">🔢 Arithmetic Operators — Do Math</div>
-  <div class="section-body">
-    <table class="nice">
-      <tr><th>Operator</th><th>Name</th><th>Example</th><th>Result</th></tr>
-      <tr><td><code>+</code></td><td>Addition</td><td><code>10 + 3</code></td><td>13</td></tr>
-      <tr><td><code>-</code></td><td>Subtraction</td><td><code>10 - 3</code></td><td>7</td></tr>
-      <tr><td><code>*</code></td><td>Multiplication</td><td><code>10 * 3</code></td><td>30</td></tr>
-      <tr><td><code>/</code></td><td>Division</td><td><code>10 / 3</code></td><td>3 (drops decimal!)</td></tr>
-      <tr><td><code>%</code></td><td>Modulus (remainder)</td><td><code>10 % 3</code></td><td>1</td></tr>
-    </table>
-    <div class="warn"><b>⚠️ Integer Division!</b>In Java, <code>10 / 3 = 3</code> not 3.33! When both are <code>int</code>, the decimal is dropped. Use <code>10.0 / 3</code> to get 3.333.</div>
-    <div class="rw"><b>🏪 Real World: Bill Calculator</b></div>
-    <div class="code-wrap"><div class="code-label">Java Code</div>
-    <pre><span class="kw">int</span> price    = <span class="num">50</span>;
-<span class="kw">int</span> quantity = <span class="num">4</span>;
-<span class="kw">int</span> discount = <span class="num">20</span>;
-
-<span class="kw">int</span> subtotal  = price * quantity;    <span class="cmt">// 200</span>
-<span class="kw">int</span> finalBill = subtotal - discount; <span class="cmt">// 180</span>
-
-<span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Subtotal : "</span> + subtotal);
-<span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Final    : "</span> + finalBill);</pre>
-    </div>
-    <div class="out-wrap"><div class="out-label">▶ Output</div><div class="out-box">Subtotal : 200<br>Final    : 180</div></div>
-  </div>
-</div>
-
-<div class="section sec-blue">
-  <div class="section-head">⚖️ Comparison Operators — True or False</div>
-  <div class="section-body">
-    <table class="nice">
-      <tr><th>Operator</th><th>Meaning</th><th>Example</th><th>Result</th></tr>
-      <tr><td><code>==</code></td><td>Equal to</td><td><code>5 == 5</code></td><td>true</td></tr>
-      <tr><td><code>!=</code></td><td>Not equal</td><td><code>5 != 3</code></td><td>true</td></tr>
-      <tr><td><code>&gt;</code></td><td>Greater than</td><td><code>10 &gt; 5</code></td><td>true</td></tr>
-      <tr><td><code>&lt;</code></td><td>Less than</td><td><code>3 &lt; 8</code></td><td>true</td></tr>
-      <tr><td><code>&gt;=</code></td><td>Greater or equal</td><td><code>5 &gt;= 5</code></td><td>true</td></tr>
-      <tr><td><code>&lt;=</code></td><td>Less or equal</td><td><code>4 &lt;= 3</code></td><td>false</td></tr>
-    </table>
-    <div class="warn"><b>⚠️ = vs ==</b><code>=</code> means ASSIGN (put value in box). <code>==</code> means COMPARE (are they equal?). Very common mistake!</div>
-  </div>
-</div>
-
-<div class="section sec-green">
-  <div class="section-head">🔗 Logical Operators — Combine Conditions</div>
-  <div class="section-body">
-    <table class="nice">
-      <tr><th>Operator</th><th>Name</th><th>Meaning</th><th>Example</th></tr>
-      <tr><td><code>&&</code></td><td>AND</td><td>Both must be true</td><td><code>age &gt; 18 && hasTicket</code></td></tr>
-      <tr><td><code>||</code></td><td>OR</td><td>At least one true</td><td><code>isSunday || isHoliday</code></td></tr>
-      <tr><td><code>!</code></td><td>NOT</td><td>Reverse true/false</td><td><code>!isRaining</code></td></tr>
-    </table>
-    <div class="analogy"><b>💡 Real Life:</b>
-      <strong>&amp;&amp; (AND)</strong>: To enter a club you need ticket AND be 18+. Both required.<br>
-      <strong>|| (OR)</strong>: You can pay by cash OR card. Either works.<br>
-      <strong>! (NOT)</strong>: If it's NOT raining, go outside.
-    </div>
-  </div>
-</div>
-`}},
-
-/* ────────────────── */
-{
-  id:'t5', num:5, title:'If / Else Conditions', icon:'🔀', cat:'Beginner',
-  shortDesc:'Make decisions in your code — if, else if, else, switch',
-  content(){return `
-<div class="topic-hdr" data-icon="🔀">
-  <div class="t-badge">Topic 05 · Beginner</div>
-  <h1>If / Else Conditions</h1>
-  <p>Make your programs smart — let them make decisions!</p>
-</div>
-
-<div class="section sec-orange">
-  <div class="section-head">🤔 What is an if Statement?</div>
-  <div class="section-body">
-    <p>An <code>if</code> statement says: <em>"If this is true, do this. Otherwise, do that."</em></p>
-    <div class="analogy"><b>💡 Real Life:</b>☔ IF it is raining → take umbrella &nbsp;|&nbsp; ☀️ ELSE → wear sunglasses</div>
-    <div class="diagram">
-      <div class="diagram-title">if / else decision flow</div>
-      <svg viewBox="0 0 420 280" xmlns="http://www.w3.org/2000/svg">
-        <defs><marker id="ar2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0L0,6L8,3z" fill="#888"/></marker></defs>
-        <ellipse cx="210" cy="28" rx="70" ry="22" fill="#e8690b" stroke="#c75b00" stroke-width="2"/>
-        <text x="210" y="33" text-anchor="middle" fill="#fff" font-family="Arial" font-weight="700" font-size="12">Program Runs</text>
-        <line x1="210" y1="50" x2="210" y2="78" stroke="#888" stroke-width="2" marker-end="url(#ar2)"/>
-        <polygon points="210,78 292,132 210,186 128,132" fill="#fff8e1" stroke="#f9a825" stroke-width="2.5"/>
-        <text x="210" y="128" text-anchor="middle" fill="#5d4037" font-family="Arial" font-weight="700" font-size="12">Condition</text>
-        <text x="210" y="146" text-anchor="middle" fill="#5d4037" font-family="Arial" font-size="11">is it true?</text>
-        <line x1="292" y1="132" x2="348" y2="132" stroke="#2e7d32" stroke-width="2.5" marker-end="url(#ar2)"/>
-        <text x="318" y="124" text-anchor="middle" fill="#2e7d32" font-family="Arial" font-weight="700" font-size="11">YES ✓</text>
-        <rect x="350" y="108" width="62" height="48" rx="6" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
-        <text x="381" y="130" text-anchor="middle" fill="#2e7d32" font-family="Arial" font-weight="700" font-size="11">if block</text>
-        <text x="381" y="146" text-anchor="middle" fill="#2e7d32" font-family="Arial" font-size="10">executes</text>
-        <line x1="128" y1="132" x2="72" y2="132" stroke="#c62828" stroke-width="2.5" marker-end="url(#ar2)"/>
-        <text x="102" y="124" text-anchor="middle" fill="#c62828" font-family="Arial" font-weight="700" font-size="11">NO ✗</text>
-        <rect x="8" y="108" width="62" height="48" rx="6" fill="#ffebee" stroke="#c62828" stroke-width="2"/>
-        <text x="39" y="130" text-anchor="middle" fill="#c62828" font-family="Arial" font-weight="700" font-size="11">else</text>
-        <text x="39" y="146" text-anchor="middle" fill="#c62828" font-family="Arial" font-size="10">executes</text>
-        <line x1="381" y1="156" x2="381" y2="240" stroke="#bbb" stroke-width="1.5" stroke-dasharray="5"/>
-        <line x1="39" y1="156" x2="39" y2="240" stroke="#bbb" stroke-width="1.5" stroke-dasharray="5"/>
-        <line x1="39" y1="240" x2="381" y2="240" stroke="#bbb" stroke-width="1.5" stroke-dasharray="5"/>
-        <line x1="210" y1="240" x2="210" y2="262" stroke="#888" stroke-width="2" marker-end="url(#ar2)"/>
-        <ellipse cx="210" cy="272" rx="70" ry="18" fill="#555" stroke="#333" stroke-width="1.5"/>
-        <text x="210" y="277" text-anchor="middle" fill="#fff" font-family="Arial" font-weight="700" font-size="11">Program Continues</text>
-      </svg>
-    </div>
-  </div>
-</div>
-
-<div class="section sec-green">
-  <div class="section-head">💻 Exam Grade — Real Example</div>
-  <div class="section-body">
-    <div class="rw"><b>🏫 Real World: School Exam Grade Calculator</b></div>
-    <div class="code-wrap"><div class="code-label">Java Code</div>
-    <pre><span class="kw">public class</span> <span class="cls">GradeChecker</span> {
+<div class="sec tl"><div class="sh">🔄 Type Casting — Converting Between Types</div><div class="sb2">
+<p>Sometimes you need to convert one type to another. There are 2 kinds:</p>
+<table>
+  <tr><th>Type</th><th>Direction</th><th>Safe?</th><th>Example</th></tr>
+  <tr><td><strong>Widening (Implicit)</strong></td><td>Small → Big</td><td>✅ Auto, no data loss</td><td><code>int → long → double</code></td></tr>
+  <tr><td><strong>Narrowing (Explicit)</strong></td><td>Big → Small</td><td>⚠️ Manual, may lose data</td><td><code>double → int</code></td></tr>
+</table>
+<div class="cl">Java Program</div>
+<pre><span class="kw">public class</span> <span class="cls">TypeCasting</span> {
     <span class="kw">public static void</span> <span class="fn">main</span>(<span class="cls">String</span>[] args) {
-        <span class="kw">int</span> marks = <span class="num">75</span>;
 
-        <span class="kw">if</span> (marks >= <span class="num">90</span>) {
-            <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"A+ — Outstanding!"</span>);
-        } <span class="kw">else if</span> (marks >= <span class="num">75</span>) {
-            <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"A  — Very Good!"</span>);
-        } <span class="kw">else if</span> (marks >= <span class="num">60</span>) {
-            <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"B  — Good"</span>);
-        } <span class="kw">else if</span> (marks >= <span class="num">40</span>) {
-            <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"C  — Pass"</span>);
-        } <span class="kw">else</span> {
-            <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"F  — Fail. Try again!"</span>);
-        }
+        <span class="cmt">// Widening — automatic, safe</span>
+        <span class="kw">int</span>    i = <span class="num">100</span>;
+        <span class="kw">long</span>   l = i;       <span class="cmt">// int → long auto</span>
+        <span class="kw">double</span> d = l;       <span class="cmt">// long → double auto</span>
+        <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Widening: "</span> + i + <span class="str">" → "</span> + l + <span class="str">" → "</span> + d);
+
+        <span class="cmt">// Narrowing — manual cast needed</span>
+        <span class="kw">double</span> price  = <span class="num">99.99</span>;
+        <span class="kw">int</span>    rupees = (<span class="kw">int</span>) price;  <span class="cmt">// decimal part LOST!</span>
+        <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Narrowing: "</span> + price + <span class="str">" → "</span> + rupees);
+
+        <span class="cmt">// String to int</span>
+        <span class="cls">String</span> num = <span class="str">"42"</span>;
+        <span class="kw">int</span>    n   = <span class="cls">Integer</span>.<span class="fn">parseInt</span>(num);
+        <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"String→int: "</span> + n + <span class="str">" + 8 = "</span> + (n+<span class="num">8</span>));
     }
-}</pre></div>
-    <div class="out-wrap"><div class="out-label">▶ Output (marks = 75)</div><div class="out-box">A  — Very Good!</div></div>
-  </div>
+}</pre>
+<div class="ol">Output</div>
+<div class="ob">Widening: 100 → 100 → 100.0<br>Narrowing: 99.99 → 99<br>String→int: 42 + 8 = 50</div>
+</div></div>
+
+<div class="sec pu"><div class="sh">🎯 Interview Questions</div><div class="sb2">
+<h3>Q1. What is the difference between int and Integer?</h3>
+<p><code>int</code> is a primitive type stored in stack. <code>Integer</code> is a wrapper class (object) stored in heap. Integer has useful methods like <code>Integer.parseInt()</code>. This conversion is called <strong>Autoboxing/Unboxing</strong>.</p>
+<h3>Q2. What is the default value of local variables?</h3>
+<p>Local variables (inside methods) have <strong>NO default value</strong> — you must initialize them before use or you get a compilation error. Instance variables (inside class, outside methods) get default values: 0, false, null.</p>
+<h3>Q3. Can we store "Hello" in a char variable?</h3>
+<p>No. <code>char</code> stores only <strong>ONE</strong> character: <code>char c = 'H';</code>. For text use <code>String s = "Hello";</code></p>
+</div></div>
+`},
+
+{id:'t4',num:4,title:'Operators',icon:'➕',cat:'Core Basics',
+shortDesc:'All operators — arithmetic, relational, logical, bitwise, ternary with programs',
+content:()=>`
+<div class="th" data-icon="➕">
+  <div class="tbadge">Topic 04 · Core Basics</div>
+  <h1>Operators in Java</h1>
+  <p>Operators perform operations on variables and values!</p>
 </div>
 
-<div class="section sec-blue">
-  <div class="section-head">🔄 Switch Statement</div>
-  <div class="section-body">
-    <p>When checking many specific values, <code>switch</code> is cleaner than a long if-else chain.</p>
-    <div class="code-wrap"><div class="code-label">Java Code</div>
-    <pre><span class="kw">int</span> day = <span class="num">3</span>;
+<div class="sec or"><div class="sh">🔢 1. Arithmetic Operators</div><div class="sb2">
+<table>
+  <tr><th>Op</th><th>Name</th><th>Example</th><th>Result</th><th>Note</th></tr>
+  <tr><td><code>+</code></td><td>Addition</td><td><code>10 + 3</code></td><td>13</td><td>Also concatenates Strings</td></tr>
+  <tr><td><code>-</code></td><td>Subtraction</td><td><code>10 - 3</code></td><td>7</td><td></td></tr>
+  <tr><td><code>*</code></td><td>Multiply</td><td><code>10 * 3</code></td><td>30</td><td></td></tr>
+  <tr><td><code>/</code></td><td>Divide</td><td><code>10 / 3</code></td><td>3</td><td>Drops decimal for int!</td></tr>
+  <tr><td><code>%</code></td><td>Modulus</td><td><code>10 % 3</code></td><td>1</td><td>Remainder only</td></tr>
+  <tr><td><code>++</code></td><td>Increment</td><td><code>i++</code> or <code>++i</code></td><td>i+1</td><td>Pre vs Post matters!</td></tr>
+  <tr><td><code>--</code></td><td>Decrement</td><td><code>i--</code> or <code>--i</code></td><td>i-1</td><td></td></tr>
+</table>
+<div class="imp"><b>🔥 Pre-increment vs Post-increment — Very Common Interview Trap!</b></div>
+<div class="cl">Java Program</div>
+<pre><span class="kw">int</span> a = <span class="num">5</span>;
+<span class="cls">System</span>.out.<span class="fn">println</span>(a++); <span class="cmt">// prints 5, THEN increments → a becomes 6</span>
+<span class="cls">System</span>.out.<span class="fn">println</span>(a);   <span class="cmt">// prints 6</span>
 
-<span class="kw">switch</span> (day) {
+<span class="kw">int</span> b = <span class="num">5</span>;
+<span class="cls">System</span>.out.<span class="fn">println</span>(++b); <span class="cmt">// increments FIRST → b becomes 6, prints 6</span>
+<span class="cls">System</span>.out.<span class="fn">println</span>(b);   <span class="cmt">// prints 6</span></pre>
+<div class="ol">Output</div>
+<div class="ob">5<br>6<br>6<br>6</div>
+</div></div>
+
+<div class="sec bl"><div class="sh">⚖️ 2. Relational (Comparison) Operators</div><div class="sb2">
+<p>Always return <strong>true</strong> or <strong>false</strong>.</p>
+<table>
+  <tr><th>Op</th><th>Meaning</th><th>Example</th><th>Result</th></tr>
+  <tr><td><code>==</code></td><td>Equal to</td><td><code>5==5</code></td><td>true</td></tr>
+  <tr><td><code>!=</code></td><td>Not equal</td><td><code>5!=3</code></td><td>true</td></tr>
+  <tr><td><code>&gt;</code></td><td>Greater than</td><td><code>10&gt;5</code></td><td>true</td></tr>
+  <tr><td><code>&lt;</code></td><td>Less than</td><td><code>3&lt;8</code></td><td>true</td></tr>
+  <tr><td><code>&gt;=</code></td><td>Greater or equal</td><td><code>5&gt;=5</code></td><td>true</td></tr>
+  <tr><td><code>&lt;=</code></td><td>Less or equal</td><td><code>4&lt;=3</code></td><td>false</td></tr>
+</table>
+<div class="warn"><b>⚠️ == vs .equals() for Strings!</b>Use <code>==</code> for primitives only. For String comparison ALWAYS use <code>.equals()</code> — <code>==</code> compares memory address, not content!</div>
+</div></div>
+
+<div class="sec gr"><div class="sh">🔗 3. Logical Operators</div><div class="sb2">
+<table>
+  <tr><th>Op</th><th>Name</th><th>Rule</th><th>Example</th><th>Result</th></tr>
+  <tr><td><code>&&</code></td><td>AND</td><td>Both must be true</td><td><code>true && false</code></td><td>false</td></tr>
+  <tr><td><code>||</code></td><td>OR</td><td>At least one true</td><td><code>true || false</code></td><td>true</td></tr>
+  <tr><td><code>!</code></td><td>NOT</td><td>Reverses result</td><td><code>!true</code></td><td>false</td></tr>
+</table>
+<div class="rw"><b>🚗 Real World: Car Insurance Eligibility</b></div>
+<div class="cl">Java Program</div>
+<pre><span class="kw">int</span>     age       = <span class="num">22</span>;
+<span class="kw">boolean</span> hasLicense = <span class="kw">true</span>;
+<span class="kw">boolean</span> goodRecord = <span class="kw">true</span>;
+
+<span class="kw">boolean</span> eligible = (age >= <span class="num">18</span>) && hasLicense && goodRecord;
+<span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Eligible for insurance: "</span> + eligible);
+
+<span class="cmt">// Short-circuit — && stops if first is false</span>
+<span class="kw">int</span> x = <span class="num">0</span>;
+<span class="kw">if</span> (x != <span class="num">0</span> && (<span class="num">100</span>/x > <span class="num">5</span>)) { <span class="cmt">// safe! 100/x never runs if x==0</span>
+    <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"no divide by zero!"</span>);
+}
+<span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"No crash thanks to short-circuit!"</span>);</pre>
+<div class="ol">Output</div>
+<div class="ob">Eligible for insurance: true<br>No crash thanks to short-circuit!</div>
+</div></div>
+
+<div class="sec tl"><div class="sh">❓ 4. Ternary Operator — One-line if-else</div><div class="sb2">
+<p>Syntax: <code>condition ? value_if_true : value_if_false</code></p>
+<div class="cl">Java Program</div>
+<pre><span class="kw">int</span> marks = <span class="num">72</span>;
+<span class="cls">String</span> result = (marks >= <span class="num">40</span>) ? <span class="str">"PASS"</span> : <span class="str">"FAIL"</span>;
+<span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Result: "</span> + result);
+
+<span class="kw">int</span> a = <span class="num">10</span>, b = <span class="num">20</span>;
+<span class="kw">int</span> max = (a > b) ? a : b;
+<span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Max: "</span> + max);
+
+<span class="cmt">// Nested ternary</span>
+<span class="cls">String</span> grade = marks >= <span class="num">90</span> ? <span class="str">"A"</span> : marks >= <span class="num">75</span> ? <span class="str">"B"</span> : marks >= <span class="num">60</span> ? <span class="str">"C"</span> : <span class="str">"D"</span>;
+<span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Grade: "</span> + grade);</pre>
+<div class="ol">Output</div>
+<div class="ob">Result: PASS<br>Max: 20<br>Grade: C</div>
+</div></div>
+`},
+
+{id:'t5',num:5,title:'If-Else & Switch',icon:'🔀',cat:'Core Basics',
+shortDesc:'if, else if, else, switch, switch expression — complete with real programs',
+content:()=>`
+<div class="th" data-icon="🔀">
+  <div class="tbadge">Topic 05 · Core Basics</div>
+  <h1>If-Else &amp; Switch</h1>
+  <p>Control the flow of your program — make it smart!</p>
+</div>
+<div class="sec or"><div class="sh">🔀 if / else if / else</div><div class="sb2">
+<div class="dg"><div class="dg-t">if-else flow diagram</div>
+<svg viewBox="0 0 420 270" xmlns="http://www.w3.org/2000/svg">
+  <defs><marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0L0,6L8,3z" fill="#888"/></marker></defs>
+  <ellipse cx="210" cy="28" rx="68" ry="20" fill="#e8690b" stroke="#c75b00" stroke-width="2"/>
+  <text x="210" y="33" text-anchor="middle" fill="#fff" font-family="Arial" font-weight="700" font-size="12">START</text>
+  <line x1="210" y1="48" x2="210" y2="72" stroke="#888" stroke-width="2" marker-end="url(#ar)"/>
+  <polygon points="210,72 290,124 210,176 130,124" fill="#fff8e1" stroke="#f9a825" stroke-width="2.5"/>
+  <text x="210" y="120" text-anchor="middle" fill="#5d4037" font-family="Arial" font-weight="700" font-size="12">condition</text>
+  <text x="210" y="138" text-anchor="middle" fill="#5d4037" font-family="Arial" font-size="11">true?</text>
+  <line x1="290" y1="124" x2="344" y2="124" stroke="#2e7d32" stroke-width="2.5" marker-end="url(#ar)"/>
+  <text x="315" y="116" text-anchor="middle" fill="#2e7d32" font-family="Arial" font-weight="700" font-size="11">YES</text>
+  <rect x="346" y="104" width="66" height="42" rx="5" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+  <text x="379" y="120" text-anchor="middle" fill="#2e7d32" font-family="Arial" font-weight="700" font-size="11">if body</text>
+  <text x="379" y="136" text-anchor="middle" fill="#555" font-family="Arial" font-size="10">executes</text>
+  <line x1="130" y1="124" x2="76" y2="124" stroke="#c62828" stroke-width="2.5" marker-end="url(#ar)"/>
+  <text x="105" y="116" text-anchor="middle" fill="#c62828" font-family="Arial" font-weight="700" font-size="11">NO</text>
+  <rect x="8" y="104" width="66" height="42" rx="5" fill="#ffebee" stroke="#c62828" stroke-width="2"/>
+  <text x="41" y="120" text-anchor="middle" fill="#c62828" font-family="Arial" font-weight="700" font-size="11">else</text>
+  <text x="41" y="136" text-anchor="middle" fill="#555" font-family="Arial" font-size="10">executes</text>
+  <line x1="379" y1="146" x2="379" y2="226" stroke="#bbb" stroke-width="1.5" stroke-dasharray="4"/>
+  <line x1="41" y1="146" x2="41" y2="226" stroke="#bbb" stroke-width="1.5" stroke-dasharray="4"/>
+  <line x1="41" y1="226" x2="379" y2="226" stroke="#bbb" stroke-width="1.5" stroke-dasharray="4"/>
+  <line x1="210" y1="226" x2="210" y2="250" stroke="#888" stroke-width="2" marker-end="url(#ar)"/>
+  <ellipse cx="210" cy="260" rx="68" ry="16" fill="#555"/>
+  <text x="210" y="265" text-anchor="middle" fill="#fff" font-family="Arial" font-weight="700" font-size="11">CONTINUE</text>
+</svg>
+</div>
+<div class="rw"><b>🏫 Real World: Student Grade System</b></div>
+<div class="cl">Java Program</div>
+<pre><span class="kw">public class</span> <span class="cls">GradeSystem</span> {
+    <span class="kw">public static void</span> <span class="fn">main</span>(<span class="cls">String</span>[] args) {
+        <span class="kw">int</span> marks = <span class="num">78</span>;
+
+        <span class="kw">if</span>      (marks >= <span class="num">90</span>) <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"A+ Outstanding"</span>);
+        <span class="kw">else if</span> (marks >= <span class="num">80</span>) <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"A  Excellent"</span>);
+        <span class="kw">else if</span> (marks >= <span class="num">70</span>) <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"B  Very Good"</span>);
+        <span class="kw">else if</span> (marks >= <span class="num">60</span>) <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"C  Good"</span>);
+        <span class="kw">else if</span> (marks >= <span class="num">40</span>) <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"D  Pass"</span>);
+        <span class="kw">else</span>                   <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"F  Fail!"</span>);
+    }
+}</pre>
+<div class="ol">Output</div><div class="ob">B  Very Good</div>
+</div></div>
+
+<div class="sec bl"><div class="sh">🔄 Switch Statement vs if-else</div><div class="sb2">
+<div class="rw"><b>📅 Real World: Day name from number</b></div>
+<div class="cl">Java Program</div>
+<pre><span class="kw">int</span> day = <span class="num">5</span>;
+<span class="kw">switch</span>(day) {
     <span class="kw">case</span> <span class="num">1</span>: <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Monday"</span>);    <span class="kw">break</span>;
     <span class="kw">case</span> <span class="num">2</span>: <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Tuesday"</span>);   <span class="kw">break</span>;
     <span class="kw">case</span> <span class="num">3</span>: <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Wednesday"</span>);  <span class="kw">break</span>;
-    <span class="kw">default</span>: <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Other day"</span>);
-}</pre></div>
-    <div class="out-wrap"><div class="out-label">▶ Output</div><div class="out-box">Wednesday</div></div>
-    <div class="warn"><b>⚠️ Always add break!</b>Without <code>break;</code> Java falls through to the next case automatically. Always add it!</div>
-  </div>
+    <span class="kw">case</span> <span class="num">4</span>: <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Thursday"</span>);  <span class="kw">break</span>;
+    <span class="kw">case</span> <span class="num">5</span>: <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Friday"</span>);    <span class="kw">break</span>;
+    <span class="kw">case</span> <span class="num">6</span>: <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Saturday"</span>);  <span class="kw">break</span>;
+    <span class="kw">case</span> <span class="num">7</span>: <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Sunday"</span>);    <span class="kw">break</span>;
+    <span class="kw">default</span>: <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Invalid day"</span>);
+}</pre>
+<div class="ol">Output</div><div class="ob">Friday</div>
+<div class="warn"><b>⚠️ Fall-Through — What happens without break?</b></div>
+<div class="cl">Java Program — Fall-through example</div>
+<pre><span class="kw">int</span> n = <span class="num">2</span>;
+<span class="kw">switch</span>(n) {
+    <span class="kw">case</span> <span class="num">1</span>: <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"One"</span>);   <span class="cmt">// no break!</span>
+    <span class="kw">case</span> <span class="num">2</span>: <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Two"</span>);   <span class="cmt">// no break!</span>
+    <span class="kw">case</span> <span class="num">3</span>: <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Three"</span>); <span class="kw">break</span>;
+    <span class="kw">case</span> <span class="num">4</span>: <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Four"</span>);
+}</pre>
+<div class="ol">Output — falls through case 2,3!</div>
+<div class="ob">Two<br>Three</div>
+</div></div>
+`},
+
+{id:'t6',num:6,title:'Loops',icon:'🔁',cat:'Core Basics',
+shortDesc:'for, while, do-while, for-each, nested loops, break, continue — all with programs',
+content:()=>`
+<div class="th" data-icon="🔁">
+  <div class="tbadge">Topic 06 · Core Basics</div>
+  <h1>Loops in Java</h1>
+  <p>Repeat code efficiently — never write the same thing twice!</p>
 </div>
-`}},
-
-/* ────────────────── */
-{
-  id:'t6', num:6, title:'Loops', icon:'🔁', cat:'Beginner',
-  shortDesc:'Repeat code using for, while, do-while loops — break and continue',
-  content(){return `
-<div class="topic-hdr" data-icon="🔁">
-  <div class="t-badge">Topic 06 · Beginner</div>
-  <h1>Loops</h1>
-  <p>Don't repeat yourself — loops run code many times automatically!</p>
+<div class="sec or"><div class="sh">🔢 1. for Loop — Use when count is known</div><div class="sb2">
+<div class="dg"><div class="dg-t">for loop execution flow</div>
+<svg viewBox="0 0 500 160" xmlns="http://www.w3.org/2000/svg">
+  <defs><marker id="a2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0L0,6L8,3z" fill="#888"/></marker></defs>
+  <rect x="10" y="20" width="100" height="36" rx="5" fill="#e3f0ff" stroke="#1565c0" stroke-width="2"/>
+  <text x="60" y="42" text-anchor="middle" fill="#1565c0" font-family="Arial" font-weight="700" font-size="12">int i=0</text>
+  <line x1="115" y1="38" x2="143" y2="38" stroke="#888" stroke-width="2" marker-end="url(#a2)"/>
+  <rect x="145" y="20" width="100" height="36" rx="5" fill="#fff8e1" stroke="#f9a825" stroke-width="2"/>
+  <text x="195" y="42" text-anchor="middle" fill="#e65100" font-family="Arial" font-weight="700" font-size="12">i &lt; 5 ?</text>
+  <line x1="245" y1="38" x2="273" y2="38" stroke="#2e7d32" stroke-width="2" marker-end="url(#a2)"/>
+  <text x="259" y="30" text-anchor="middle" fill="#2e7d32" font-family="Arial" font-size="10">true</text>
+  <rect x="275" y="20" width="120" height="36" rx="5" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+  <text x="335" y="42" text-anchor="middle" fill="#2e7d32" font-family="Arial" font-weight="700" font-size="12">loop body</text>
+  <line x1="335" y1="56" x2="335" y2="96" stroke="#888" stroke-width="2" marker-end="url(#a2)"/>
+  <rect x="275" y="98" width="120" height="36" rx="5" fill="#fce4ec" stroke="#e91e63" stroke-width="2"/>
+  <text x="335" y="120" text-anchor="middle" fill="#e91e63" font-family="Arial" font-weight="700" font-size="12">i++ update</text>
+  <path d="M275 116 Q200 116 195 74" stroke="#888" stroke-width="2" fill="none" marker-end="url(#a2)"/>
+  <line x1="195" y1="56" x2="195" y2="130" stroke="#c62828" stroke-width="2" marker-end="url(#a2)"/>
+  <text x="183" y="70" fill="#c62828" font-family="Arial" font-size="10">false</text>
+  <rect x="145" y="132" width="100" height="26" rx="5" fill="#555"/>
+  <text x="195" y="149" text-anchor="middle" fill="#fff" font-family="Arial" font-weight="700" font-size="11">EXIT</text>
+</svg>
 </div>
+<div class="rw"><b>📊 Real World: Print multiplication table of any number</b></div>
+<div class="cl">Java Program</div>
+<pre><span class="kw">int</span> num = <span class="num">7</span>;
+<span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"=== Table of "</span> + num + <span class="str">" ==="</span>);
+<span class="kw">for</span>(<span class="kw">int</span> i=<span class="num">1</span>; i<=<span class="num">10</span>; i++){
+    <span class="cls">System</span>.out.<span class="fn">printf</span>(<span class="str">"%d x %2d = %3d%n"</span>, num, i, num*i);
+}</pre>
+<div class="ol">Output</div>
+<div class="ob">7 x  1 =   7<br>7 x  2 =  14<br>7 x  3 =  21<br>7 x  4 =  28<br>7 x  5 =  35<br>7 x  6 =  42<br>7 x  7 =  49<br>7 x  8 =  56<br>7 x  9 =  63<br>7 x 10 =  70</div>
+</div></div>
 
-<div class="section sec-orange">
-  <div class="section-head">🔢 for Loop — When You Know How Many Times</div>
-  <div class="section-body">
-    <div class="diagram">
-      <div class="diagram-title">for loop structure — 3 parts</div>
-      <svg viewBox="0 0 640 80" xmlns="http://www.w3.org/2000/svg">
-        <rect x="5" y="18" width="630" height="48" rx="8" fill="#1a1a2e"/>
-        <text x="36" y="50" fill="#cf88ff" font-family="Courier New" font-size="15" font-weight="700">for</text>
-        <text x="70" y="50" fill="#e8e8e8" font-family="Courier New" font-size="15"> (</text>
-        <rect x="84" y="26" width="130" height="28" rx="5" fill="#1d3557"/>
-        <text x="149" y="45" text-anchor="middle" fill="#82aaff" font-family="Courier New" font-size="13">int i = 0</text>
-        <text x="220" y="50" fill="#888" font-family="Courier New" font-size="15">;</text>
-        <rect x="234" y="26" width="110" height="28" rx="5" fill="#1d3557"/>
-        <text x="289" y="45" text-anchor="middle" fill="#c3e88d" font-family="Courier New" font-size="13">i &lt; 5</text>
-        <text x="350" y="50" fill="#888" font-family="Courier New" font-size="15">;</text>
-        <rect x="364" y="26" width="90" height="28" rx="5" fill="#1d3557"/>
-        <text x="409" y="45" text-anchor="middle" fill="#f78c6c" font-family="Courier New" font-size="13">i++</text>
-        <text x="460" y="50" fill="#e8e8e8" font-family="Courier New" font-size="15">) { ... }</text>
-        <text x="149" y="16" text-anchor="middle" fill="#82aaff" font-family="Arial" font-size="10" font-weight="700">① START</text>
-        <text x="289" y="16" text-anchor="middle" fill="#c3e88d" font-family="Arial" font-size="10" font-weight="700">② CONDITION</text>
-        <text x="409" y="16" text-anchor="middle" fill="#f78c6c" font-family="Arial" font-size="10" font-weight="700">③ UPDATE</text>
-      </svg>
-    </div>
-    <div class="rw"><b>📅 Real World: Print 5 Times Table</b></div>
-    <div class="code-wrap"><div class="code-label">Java Code</div>
-    <pre><span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">1</span>; i <= <span class="num">10</span>; i++) {
-    <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"5 x "</span> + i + <span class="str">" = "</span> + (<span class="num">5</span> * i));
-}</pre></div>
-    <div class="out-wrap"><div class="out-label">▶ Output</div><div class="out-box">5 x 1 = 5<br>5 x 2 = 10<br>5 x 3 = 15<br>... (up to 5 x 10 = 50)</div></div>
-  </div>
-</div>
+<div class="sec bl"><div class="sh">🔄 2. while Loop — Use when condition not count based</div><div class="sb2">
+<div class="rw"><b>💰 Real World: Compound Interest Calculator</b></div>
+<div class="cl">Java Program</div>
+<pre><span class="kw">double</span> amount   = <span class="num">10000</span>;  <span class="cmt">// principal</span>
+<span class="kw">double</span> rate     = <span class="num">0.10</span>;   <span class="cmt">// 10% per year</span>
+<span class="kw">double</span> target   = <span class="num">20000</span>;  <span class="cmt">// double the money</span>
+<span class="kw">int</span>    years    = <span class="num">0</span>;
 
-<div class="section sec-blue">
-  <div class="section-head">🔄 while Loop — Repeat While True</div>
-  <div class="section-body">
-    <div class="rw"><b>🏧 Real World: ATM PIN — keep asking until correct</b></div>
-    <div class="code-wrap"><div class="code-label">Java Code</div>
-    <pre><span class="kw">int</span> correct = <span class="num">1234</span>;
-<span class="kw">int</span> entered = <span class="num">0</span>;
-<span class="kw">int</span> tries   = <span class="num">0</span>;
-
-<span class="kw">while</span> (entered != correct) {
-    tries++;
-    <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Wrong PIN! Try: "</span> + tries);
-    entered = <span class="num">1234</span>; <span class="cmt">// simulating correct entry</span>
+<span class="kw">while</span>(amount < target){
+    amount = amount * (<span class="num">1</span> + rate);
+    years++;
+    <span class="cls">System</span>.out.<span class="fn">printf</span>(<span class="str">"Year %2d: Rs. %.2f%n"</span>, years, amount);
 }
-<span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Access Granted! Tries: "</span> + tries);</pre></div>
-    <div class="out-wrap"><div class="out-label">▶ Output</div><div class="out-box">Wrong PIN! Try: 1<br>Access Granted! Tries: 2</div></div>
-  </div>
-</div>
+<span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Money doubled in "</span> + years + <span class="str">" years!"</span>);</pre>
+<div class="ol">Output</div>
+<div class="ob">Year  1: Rs. 11000.00<br>Year  2: Rs. 12100.00<br>Year  3: Rs. 13310.00<br>... (7 more years)<br>Money doubled in 8 years!</div>
+</div></div>
 
-<div class="section sec-green">
-  <div class="section-head">🔁 do-while Loop — Always Runs At Least Once</div>
-  <div class="section-body">
-    <div class="analogy"><b>💡 Like a food taster:</b>You eat the food FIRST, then decide if you want more. You always taste once no matter what!</div>
-    <div class="code-wrap"><div class="code-label">Java Code</div>
-    <pre><span class="kw">int</span> n = <span class="num">1</span>;
+<div class="sec gr"><div class="sh">🔁 3. do-while — Body runs at least once</div><div class="sb2">
+<div class="rw"><b>🏧 Real World: ATM Menu — show menu at least once</b></div>
+<div class="cl">Java Program</div>
+<pre><span class="kw">int</span> choice;
+<span class="kw">int</span> tries = <span class="num">0</span>;
 <span class="kw">do</span> {
-    <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Count: "</span> + n);
-    n++;
-} <span class="kw">while</span> (n <= <span class="num">3</span>);</pre></div>
-    <div class="out-wrap"><div class="out-label">▶ Output</div><div class="out-box">Count: 1<br>Count: 2<br>Count: 3</div></div>
-  </div>
-</div>
+    tries++;
+    <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"--- ATM Menu ---"</span>);
+    <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"1. Check Balance"</span>);
+    <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"2. Withdraw"</span>);
+    <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"3. Exit"</span>);
+    choice = <span class="num">3</span>; <span class="cmt">// simulating user picks Exit</span>
+    <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"You chose: "</span> + choice);
+} <span class="kw">while</span>(choice != <span class="num">3</span>);
+<span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Thank you! Menu shown "</span> + tries + <span class="str">" time(s)"</span>);</pre>
+<div class="ol">Output</div>
+<div class="ob">--- ATM Menu ---<br>1. Check Balance<br>2. Withdraw<br>3. Exit<br>You chose: 3<br>Thank you! Menu shown 1 time(s)</div>
+</div></div>
 
-<div class="section sec-purple">
-  <div class="section-head">⚡ break and continue</div>
-  <div class="section-body">
-    <table class="nice">
-      <tr><th>Keyword</th><th>What it does</th></tr>
-      <tr><td><code>break</code></td><td>Exit the loop immediately — stop everything</td></tr>
-      <tr><td><code>continue</code></td><td>Skip this step, jump to the next iteration</td></tr>
-    </table>
-    <div class="code-wrap"><div class="code-label">Java Code</div>
-    <pre><span class="cmt">// break: stop when i hits 5</span>
-<span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">1</span>; i <= <span class="num">10</span>; i++) {
-    <span class="kw">if</span> (i == <span class="num">5</span>) <span class="kw">break</span>;
-    <span class="cls">System</span>.out.<span class="fn">print</span>(i + <span class="str">" "</span>);
-}
-<span class="cmt">// Prints: 1 2 3 4
-
-// continue: skip even numbers</span>
-<span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">1</span>; i <= <span class="num">6</span>; i++) {
-    <span class="kw">if</span> (i % <span class="num">2</span> == <span class="num">0</span>) <span class="kw">continue</span>;
-    <span class="cls">System</span>.out.<span class="fn">print</span>(i + <span class="str">" "</span>);
-}
-<span class="cmt">// Prints: 1 3 5</span></pre></div>
-  </div>
-</div>
-`}},
-
-/* ────────────────── */
-{
-  id:'t7', num:7, title:'Arrays', icon:'📋', cat:'Beginner',
-  shortDesc:'Store multiple values under one name — arrays with for loops',
-  content(){return `
-<div class="topic-hdr" data-icon="📋">
-  <div class="t-badge">Topic 07 · Beginner</div>
-  <h1>Arrays</h1>
-  <p>Store many values of the same type under one variable name!</p>
-</div>
-
-<div class="section sec-orange">
-  <div class="section-head">📋 What is an Array?</div>
-  <div class="section-body">
-    <div class="analogy"><b>💡 Train Analogy:</b>🚂 A train has many carriages. Each carriage (array slot) has a number (index) starting from 0. All carriages belong to ONE train (one array variable).</div>
-    <div class="diagram">
-      <div class="diagram-title">int[] marks = {85, 92, 78, 95, 88} — each box = one slot</div>
-      <svg viewBox="0 0 580 110" xmlns="http://www.w3.org/2000/svg">
-        ${[85,92,78,95,88].map((v,i)=>`
-          <rect x="${8+i*112}" y="28" width="96" height="54" rx="7" fill="${i%2?'#e8f5e9':'#e3f0ff'}" stroke="${i%2?'#2e7d32':'#1565c0'}" stroke-width="2"/>
-          <text x="${56+i*112}" y="54" text-anchor="middle" fill="#333" font-family="Courier New" font-weight="700" font-size="20">${v}</text>
-          <text x="${56+i*112}" y="72" text-anchor="middle" fill="#888" font-family="Courier New" font-size="11">marks[${i}]</text>
-          <text x="${56+i*112}" y="98" text-anchor="middle" fill="#aaa" font-family="Arial" font-size="10">index ${i}</text>
-        `).join('')}
-      </svg>
-    </div>
-    <div class="warn"><b>⚠️ Arrays start at index 0!</b>First item = <code>marks[0]</code>, second = <code>marks[1]</code>. A 5-element array goes from index 0 to 4.</div>
-  </div>
-</div>
-
-<div class="section sec-green">
-  <div class="section-head">💻 Creating and Using Arrays</div>
-  <div class="section-body">
-    <div class="code-wrap"><div class="code-label">Java Code</div>
-    <pre><span class="kw">int</span>[] marks = {<span class="num">85</span>, <span class="num">92</span>, <span class="num">78</span>, <span class="num">95</span>, <span class="num">88</span>};
-
-<span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"First: "</span> + marks[<span class="num">0</span>]);   <span class="cmt">// 85</span>
-<span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Last:  "</span> + marks[<span class="num">4</span>]);   <span class="cmt">// 88</span>
-<span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Size:  "</span> + marks.length); <span class="cmt">// 5</span>
-
-<span class="cmt">// Loop through all marks</span>
-<span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">0</span>; i < marks.length; i++) {
-    <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Mark "</span> + (i+<span class="num">1</span>) + <span class="str">": "</span> + marks[i]);
-}
-
-<span class="cmt">// for-each loop — simpler!</span>
-<span class="kw">for</span> (<span class="kw">int</span> m : marks) {
-    <span class="cls">System</span>.out.<span class="fn">print</span>(m + <span class="str">" "</span>);
-}</pre></div>
-    <div class="out-wrap"><div class="out-label">▶ Output</div><div class="out-box">First: 85<br>Last:  88<br>Size:  5<br>Mark 1: 85 ... Mark 5: 88<br>85 92 78 95 88</div></div>
-  </div>
-</div>
-
-<div class="section sec-blue">
-  <div class="section-head">📊 Real World — Calculate Average Marks</div>
-  <div class="section-body">
-    <div class="rw"><b>🏫 Real World: Report Card Average Calculator</b></div>
-    <div class="code-wrap"><div class="code-label">Java Code</div>
-    <pre><span class="kw">int</span>[] scores = {<span class="num">80</span>, <span class="num">75</span>, <span class="num">90</span>, <span class="num">85</span>, <span class="num">70</span>};
-<span class="kw">int</span> total = <span class="num">0</span>;
-<span class="kw">for</span> (<span class="kw">int</span> s : scores) total += s;
-<span class="kw">double</span> avg = (<span class="kw">double</span>) total / scores.length;
-<span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Total:   "</span> + total);
-<span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Average: "</span> + avg);</pre></div>
-    <div class="out-wrap"><div class="out-label">▶ Output</div><div class="out-box">Total:   400<br>Average: 80.0</div></div>
-  </div>
-</div>
-`}},
-
-/* ────────────────── */
-{
-  id:'t8', num:8, title:'Methods / Functions', icon:'⚙️', cat:'Beginner',
-  shortDesc:'Write reusable code blocks — create, call, and return values from methods',
-  content(){return `
-<div class="topic-hdr" data-icon="⚙️">
-  <div class="t-badge">Topic 08 · Beginner</div>
-  <h1>Methods (Functions)</h1>
-  <p>Write code once — use it a thousand times!</p>
-</div>
-
-<div class="section sec-orange">
-  <div class="section-head">⚙️ What is a Method?</div>
-  <div class="section-body">
-    <p>A <strong>method</strong> is a named block of code that does one specific job. Instead of writing the same code again and again, put it in a method and just call its name.</p>
-    <div class="analogy"><b>💡 Vending Machine Analogy:</b>A vending machine is like a method. You press a button (call the method), it does its job (runs the code), gives you a snack (returns a value). You don't need to know HOW it works inside!</div>
-    <div class="diagram">
-      <div class="diagram-title">Input → Method → Output</div>
-      <svg viewBox="0 0 560 90" xmlns="http://www.w3.org/2000/svg">
-        <defs><marker id="ar3" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0L0,6L8,3z" fill="#888"/></marker></defs>
-        <rect x="5" y="22" width="130" height="46" rx="8" fill="#e3f0ff" stroke="#1565c0" stroke-width="2"/>
-        <text x="70" y="43" text-anchor="middle" fill="#1565c0" font-family="Arial" font-weight="700" font-size="12">CALL METHOD</text>
-        <text x="70" y="60" text-anchor="middle" fill="#555" font-family="Courier New" font-size="11">add(5, 3)</text>
-        <line x1="140" y1="45" x2="172" y2="45" stroke="#888" stroke-width="2" marker-end="url(#ar3)"/>
-        <rect x="174" y="12" width="210" height="66" rx="8" fill="#1a1a2e" stroke="#e8690b" stroke-width="2"/>
-        <text x="279" y="36" text-anchor="middle" fill="#e8690b" font-family="Arial" font-weight="700" font-size="12">METHOD BODY</text>
-        <text x="279" y="54" text-anchor="middle" fill="#c3e88d" font-family="Courier New" font-size="11">int sum = a + b;</text>
-        <text x="279" y="70" text-anchor="middle" fill="#82aaff" font-family="Courier New" font-size="11">return sum;</text>
-        <line x1="388" y1="45" x2="420" y2="45" stroke="#888" stroke-width="2" marker-end="url(#ar3)"/>
-        <rect x="422" y="22" width="130" height="46" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
-        <text x="487" y="43" text-anchor="middle" fill="#2e7d32" font-family="Arial" font-weight="700" font-size="12">RESULT</text>
-        <text x="487" y="60" text-anchor="middle" fill="#555" font-family="Courier New" font-size="11">result = 8</text>
-      </svg>
-    </div>
-  </div>
-</div>
-
-<div class="section sec-green">
-  <div class="section-head">💻 Creating and Calling Methods</div>
-  <div class="section-body">
-    <div class="code-wrap"><div class="code-label">Java Code</div>
-    <pre><span class="kw">public class</span> <span class="cls">MethodDemo</span> {
-
-    <span class="cmt">// Method that adds two numbers</span>
-    <span class="kw">static int</span> <span class="fn">add</span>(<span class="kw">int</span> a, <span class="kw">int</span> b) {
-        <span class="kw">return</span> a + b;
+<div class="sec tl"><div class="sh">⭐ 4. Nested Loops — Pattern Programs</div><div class="sb2">
+<div class="rw"><b>⭐ Real World: Printing patterns — common interview question!</b></div>
+<div class="cl">Java Program — Star Triangle Pattern</div>
+<pre><span class="kw">int</span> rows = <span class="num">5</span>;
+<span class="kw">for</span>(<span class="kw">int</span> i=<span class="num">1</span>; i<=rows; i++){
+    <span class="kw">for</span>(<span class="kw">int</span> j=<span class="num">1</span>; j<=i; j++){
+        <span class="cls">System</span>.out.<span class="fn">print</span>(<span class="str">"* "</span>);
     }
+    <span class="cls">System</span>.out.<span class="fn">println</span>();
+}</pre>
+<div class="ol">Output</div>
+<div class="ob">* <br>* * <br>* * * <br>* * * * <br>* * * * * </div>
+</div></div>
 
-    <span class="cmt">// Method that prints greeting (returns nothing = void)</span>
-    <span class="kw">static void</span> <span class="fn">greet</span>(<span class="cls">String</span> name) {
-        <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Hello, "</span> + name + <span class="str">"!"</span>);
-    }
+<div class="sec pu"><div class="sh">🎯 Interview Questions — Loops</div><div class="sb2">
+<h3>Q1. What is difference between while and do-while?</h3>
+<p><strong>while</strong>: condition checked FIRST — body may never execute if condition is false from start.<br>
+<strong>do-while</strong>: body executes FIRST, condition checked after — body always executes at least once.</p>
+<h3>Q2. What is an infinite loop? Give example.</h3>
+<div class="cl">Java</div>
+<pre><span class="kw">while</span>(<span class="kw">true</span>) { <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"runs forever"</span>); }</pre>
+<p>Useful in servers/games that run continuously. Use <code>break</code> with a condition to exit.</p>
+<h3>Q3. What is difference between break and continue?</h3>
+<p><strong>break</strong>: exits the loop completely.<br>
+<strong>continue</strong>: skips the current iteration, goes to next.</p>
+</div></div>
+`},
 
+{id:'t7',num:7,title:'Arrays',icon:'📋',cat:'Core Basics',
+shortDesc:'1D, 2D arrays — creation, traversal, sorting, searching with real programs',
+content:()=>`
+<div class="th" data-icon="📋">
+  <div class="tbadge">Topic 07 · Core Basics</div>
+  <h1>Arrays in Java</h1>
+  <p>Store and work with multiple values of the same type!</p>
+</div>
+<div class="sec or"><div class="sh">📋 What is an Array?</div><div class="sb2">
+<p>An array is a <strong>fixed-size, contiguous memory block</strong> that stores elements of the same data type. All elements are stored next to each other in memory.</p>
+<div class="dg"><div class="dg-t">int[] marks = {85, 92, 78, 95, 88} — stored in RAM side by side</div>
+<svg viewBox="0 0 600 130" xmlns="http://www.w3.org/2000/svg">
+  ${[85,92,78,95,88].map((v,i)=>`
+    <rect x="${8+i*116}" y="28" width="100" height="55" rx="6" fill="${['#e3f0ff','#e8f5e9','#fff3e8','#fce4ec','#f3e5f5'][i]}" stroke="${['#1565c0','#2e7d32','#e8690b','#e91e63','#6a1b9a'][i]}" stroke-width="2"/>
+    <text x="${58+i*116}" y="54" text-anchor="middle" fill="#333" font-family="Courier New" font-weight="700" font-size="22">${v}</text>
+    <text x="${58+i*116}" y="74" text-anchor="middle" fill="#888" font-family="Courier New" font-size="11">marks[${i}]</text>
+    <text x="${58+i*116}" y="110" text-anchor="middle" fill="#aaa" font-family="Arial" font-size="10">address+${i*4}</text>
+  `).join('')}
+  <text x="300" y="125" text-anchor="middle" fill="#888" font-family="Arial" font-size="10">← Each int = 4 bytes, total = 20 bytes in RAM →</text>
+</svg>
+</div>
+<div class="warn"><b>⚠️ Array index starts at 0!</b>5 elements → indices 0,1,2,3,4. Accessing marks[5] causes ArrayIndexOutOfBoundsException!</div>
+</div></div>
+<div class="sec bl"><div class="sh">💻 Array Programs</div><div class="sb2">
+<div class="rw"><b>🏫 Real World: Student marks — find max, min, average</b></div>
+<div class="cl">Java Program</div>
+<pre><span class="kw">public class</span> <span class="cls">ArrayOps</span> {
     <span class="kw">public static void</span> <span class="fn">main</span>(<span class="cls">String</span>[] args) {
-        <span class="kw">int</span> result = <span class="fn">add</span>(<span class="num">5</span>, <span class="num">3</span>);
-        <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"5 + 3 = "</span> + result);
+        <span class="kw">int</span>[] marks = {<span class="num">78</span>, <span class="num">92</span>, <span class="num">65</span>, <span class="num">88</span>, <span class="num">74</span>, <span class="num">96</span>, <span class="num">55</span>};
 
-        <span class="fn">greet</span>(<span class="str">"Rahul"</span>);   <span class="cmt">// reuse!</span>
-        <span class="fn">greet</span>(<span class="str">"Priya"</span>);   <span class="cmt">// reuse again!</span>
+        <span class="kw">int</span> total=<span class="num">0</span>, max=marks[<span class="num">0</span>], min=marks[<span class="num">0</span>];
+
+        <span class="kw">for</span>(<span class="kw">int</span> m : marks){
+            total += m;
+            <span class="kw">if</span>(m > max) max = m;
+            <span class="kw">if</span>(m < min) min = m;
+        }
+
+        <span class="cls">System</span>.out.<span class="fn">printf</span>(<span class="str">"Count  : %d%n"</span>, marks.length);
+        <span class="cls">System</span>.out.<span class="fn">printf</span>(<span class="str">"Total  : %d%n"</span>, total);
+        <span class="cls">System</span>.out.<span class="fn">printf</span>(<span class="str">"Average: %.2f%n"</span>, (double)total/marks.length);
+        <span class="cls">System</span>.out.<span class="fn">printf</span>(<span class="str">"Max    : %d%n"</span>, max);
+        <span class="cls">System</span>.out.<span class="fn">printf</span>(<span class="str">"Min    : %d%n"</span>, min);
     }
-}</pre></div>
-    <div class="out-wrap"><div class="out-label">▶ Output</div><div class="out-box">5 + 3 = 8<br>Hello, Rahul!<br>Hello, Priya!</div></div>
-  </div>
-</div>
+}</pre>
+<div class="ol">Output</div>
+<div class="ob">Count  : 7<br>Total  : 548<br>Average: 78.29<br>Max    : 96<br>Min    : 55</div>
+</div></div>
+<div class="sec gr"><div class="sh">📊 2D Arrays — Matrix</div><div class="sb2">
+<div class="rw"><b>📊 Real World: Student marks for multiple subjects</b></div>
+<div class="cl">Java Program</div>
+<pre><span class="kw">int</span>[][] marks = {
+    {<span class="num">85</span>, <span class="num">90</span>, <span class="num">78</span>},  <span class="cmt">// Rahul: Math, Science, English</span>
+    {<span class="num">92</span>, <span class="num">88</span>, <span class="num">95</span>},  <span class="cmt">// Priya</span>
+    {<span class="num">70</span>, <span class="num">75</span>, <span class="num">80</span>}   <span class="cmt">// Amit</span>
+};
+<span class="cls">String</span>[] students = {<span class="str">"Rahul"</span>, <span class="str">"Priya"</span>, <span class="str">"Amit"</span>};
+<span class="cls">String</span>[] subjects = {<span class="str">"Math "</span>, <span class="str">"Sci  "</span>, <span class="str">"Eng  "</span>};
 
-<div class="section sec-blue">
-  <div class="section-head">🌍 Real World — Tax Calculator</div>
-  <div class="section-body">
-    <div class="rw"><b>💰 Real World: Income Tax Calculator App</b></div>
-    <div class="code-wrap"><div class="code-label">Java Code</div>
-    <pre><span class="kw">static double</span> <span class="fn">calcTax</span>(<span class="kw">double</span> income) {
-    <span class="kw">if</span>      (income <= <span class="num">250000</span>) <span class="kw">return</span> <span class="num">0</span>;
-    <span class="kw">else if</span> (income <= <span class="num">500000</span>) <span class="kw">return</span> income * <span class="num">0.05</span>;
-    <span class="kw">else</span>                        <span class="kw">return</span> income * <span class="num">0.20</span>;
+<span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Student   Math  Sci   Eng  Total"</span>);
+<span class="kw">for</span>(<span class="kw">int</span> i=<span class="num">0</span>; i<marks.length; i++){
+    <span class="kw">int</span> total=<span class="num">0</span>;
+    <span class="cls">System</span>.out.<span class="fn">printf</span>(<span class="str">"%-9s"</span>, students[i]);
+    <span class="kw">for</span>(<span class="kw">int</span> j=<span class="num">0</span>; j<marks[i].length; j++){
+        total += marks[i][j];
+        <span class="cls">System</span>.out.<span class="fn">printf</span>(<span class="str">"  %3d"</span>, marks[i][j]);
+    }
+    <span class="cls">System</span>.out.<span class="fn">printf</span>(<span class="str">"   %3d%n"</span>, total);
+}</pre>
+<div class="ol">Output</div>
+<div class="ob">Student   Math  Sci   Eng  Total<br>Rahul       85   90   78   253<br>Priya       92   88   95   275<br>Amit        70   75   80   225</div>
+</div></div>
+<div class="sec pu"><div class="sh">🎯 Interview Questions</div><div class="sb2">
+<h3>Q1. What is the difference between Array and ArrayList?</h3>
+<table>
+  <tr><th>Array</th><th>ArrayList</th></tr>
+  <tr><td>Fixed size</td><td>Dynamic size</td></tr>
+  <tr><td>Stores primitives + objects</td><td>Stores only objects</td></tr>
+  <tr><td>Faster</td><td>Slightly slower</td></tr>
+  <tr><td><code>arr.length</code></td><td><code>list.size()</code></td></tr>
+  <tr><td>No built-in methods</td><td>add, remove, contains etc.</td></tr>
+</table>
+<h3>Q2. Can we change the size of an array after creation?</h3>
+<p><strong>No.</strong> Array size is fixed at creation time. To grow: create a new larger array and copy elements. Or use ArrayList which grows automatically.</p>
+</div></div>
+`},
+
+{id:'t8',num:8,title:'OOPs Concepts',icon:'🏗️',cat:'OOP',
+shortDesc:'4 pillars of OOP — Encapsulation, Inheritance, Polymorphism, Abstraction with diagrams',
+content:()=>`
+<div class="th" data-icon="🏗️">
+  <div class="tbadge">Topic 08 · OOP</div>
+  <h1>OOPs — 4 Pillars</h1>
+  <p>The most important concept in Java — asked in every interview!</p>
+</div>
+<div class="sec or"><div class="sh">🏗️ What is OOP? Class vs Object</div><div class="sb2">
+<p>OOP (Object Oriented Programming) models real-world entities as objects. Everything in Java is an object (except primitives).</p>
+<table>
+  <tr><th>Class</th><th>Object</th></tr>
+  <tr><td>Blueprint / Template</td><td>Real instance built from blueprint</td></tr>
+  <tr><td>Defined once</td><td>Can create millions of objects</td></tr>
+  <tr><td>No memory allocated</td><td>Memory allocated in heap</td></tr>
+  <tr><td>Example: Car design blueprint</td><td>Example: Your actual car</td></tr>
+</table>
+<div class="dg"><div class="dg-t">4 Pillars of OOP</div>
+<svg viewBox="0 0 600 160" xmlns="http://www.w3.org/2000/svg">
+  <rect x="200" y="10" width="200" height="35" rx="6" fill="#e8690b"/>
+  <text x="300" y="32" text-anchor="middle" fill="#fff" font-family="Arial" font-weight="700" font-size="14">OOP — 4 Pillars</text>
+  <line x1="120" y1="45" x2="120" y2="72" stroke="#888" stroke-width="2"/>
+  <line x1="260" y1="45" x2="260" y2="72" stroke="#888" stroke-width="2"/>
+  <line x1="340" y1="45" x2="340" y2="72" stroke="#888" stroke-width="2"/>
+  <line x1="480" y1="45" x2="480" y2="72" stroke="#888" stroke-width="2"/>
+  <line x1="120" y1="45" x2="480" y2="45" stroke="#888" stroke-width="2"/>
+  <rect x="40" y="72" width="160" height="70" rx="6" fill="#e3f0ff" stroke="#1565c0" stroke-width="2"/>
+  <text x="120" y="96" text-anchor="middle" fill="#1565c0" font-family="Arial" font-weight="700" font-size="13">Encapsulation</text>
+  <text x="120" y="112" text-anchor="middle" fill="#555" font-family="Arial" font-size="11">Hide data</text>
+  <text x="120" y="128" text-anchor="middle" fill="#555" font-family="Arial" font-size="11">private + getters</text>
+  <rect x="180" y="72" width="160" height="70" rx="6" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+  <text x="260" y="96" text-anchor="middle" fill="#2e7d32" font-family="Arial" font-weight="700" font-size="13">Inheritance</text>
+  <text x="260" y="112" text-anchor="middle" fill="#555" font-family="Arial" font-size="11">Reuse code</text>
+  <text x="260" y="128" text-anchor="middle" fill="#555" font-family="Arial" font-size="11">extends keyword</text>
+  <rect x="260" y="72" width="160" height="70" rx="6" fill="#fff3e8" stroke="#e8690b" stroke-width="2"/>
+  <text x="340" y="96" text-anchor="middle" fill="#e8690b" font-family="Arial" font-weight="700" font-size="13">Polymorphism</text>
+  <text x="340" y="112" text-anchor="middle" fill="#555" font-family="Arial" font-size="11">Many forms</text>
+  <text x="340" y="128" text-anchor="middle" fill="#555" font-family="Arial" font-size="11">override/overload</text>
+  <rect x="400" y="72" width="160" height="70" rx="6" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="2"/>
+  <text x="480" y="96" text-anchor="middle" fill="#6a1b9a" font-family="Arial" font-weight="700" font-size="13">Abstraction</text>
+  <text x="480" y="112" text-anchor="middle" fill="#555" font-family="Arial" font-size="11">Hide complexity</text>
+  <text x="480" y="128" text-anchor="middle" fill="#555" font-family="Arial" font-size="11">abstract/interface</text>
+</svg>
+</div>
+</div></div>
+
+<div class="sec bl"><div class="sh">🔒 1. Encapsulation — Data Hiding</div><div class="sb2">
+<div class="rw"><b>🏦 Real World: Employee Salary — nobody should change salary directly!</b></div>
+<div class="cl">Java Program</div>
+<pre><span class="kw">class</span> <span class="cls">Employee</span> {
+    <span class="kw">private</span> <span class="cls">String</span> name;
+    <span class="kw">private double</span> salary;
+
+    <span class="kw">public</span> <span class="cls">Employee</span>(<span class="cls">String</span> n, <span class="kw">double</span> s){ name=n; salary=s; }
+
+    <span class="kw">public</span> <span class="cls">String</span> <span class="fn">getName</span>()    { <span class="kw">return</span> name; }
+    <span class="kw">public double</span> <span class="fn">getSalary</span>()  { <span class="kw">return</span> salary; }
+
+    <span class="kw">public void</span> <span class="fn">raise</span>(<span class="kw">double</span> pct) {
+        <span class="kw">if</span>(pct > <span class="num">0</span> && pct <= <span class="num">30</span>) salary += salary * pct/100;
+        <span class="kw">else</span> <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Invalid raise %"</span>);
+    }
+    <span class="kw">public void</span> <span class="fn">show</span>(){ <span class="cls">System</span>.out.<span class="fn">printf</span>(<span class="str">"%s: Rs.%.0f%n"</span>,name,salary); }
 }
 
-<span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Tax on 3L: "</span> + <span class="fn">calcTax</span>(<span class="num">300000</span>));
-<span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Tax on 6L: "</span> + <span class="fn">calcTax</span>(<span class="num">600000</span>));</pre></div>
-    <div class="out-wrap"><div class="out-label">▶ Output</div><div class="out-box">Tax on 3L: 2500.0<br>Tax on 6L: 120000.0</div></div>
-  </div>
+<span class="cls">Employee</span> e = <span class="kw">new</span> <span class="cls">Employee</span>(<span class="str">"Rahul"</span>, <span class="num">50000</span>);
+e.<span class="fn">show</span>();
+e.<span class="fn">raise</span>(<span class="num">20</span>);   <span class="cmt">// valid 20% raise</span>
+e.<span class="fn">show</span>();
+e.<span class="fn">raise</span>(<span class="num">50</span>);   <span class="cmt">// rejected — too high</span>
+<span class="cmt">// e.salary = 999999; ❌ Cannot! It's private</span></pre>
+<div class="ol">Output</div>
+<div class="ob">Rahul: Rs.50000<br>Rahul: Rs.60000<br>Invalid raise %</div>
+</div></div>
+
+<div class="sec gr"><div class="sh">👨‍👦 2. Inheritance — Code Reuse</div><div class="sb2">
+<div class="dg"><div class="dg-t">Inheritance hierarchy — Vehicle → Car → ElectricCar</div>
+<svg viewBox="0 0 500 180" xmlns="http://www.w3.org/2000/svg">
+  <defs><marker id="a3" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0L0,6L8,3z" fill="#aaa"/></marker></defs>
+  <rect x="150" y="5" width="200" height="55" rx="6" fill="#e8690b" stroke="#c75b00" stroke-width="2"/>
+  <text x="250" y="28" text-anchor="middle" fill="#fff" font-family="Arial" font-weight="700" font-size="13">Vehicle</text>
+  <text x="250" y="46" text-anchor="middle" fill="#ffe" font-family="Courier New" font-size="10">brand, speed, start()</text>
+  <line x1="180" y1="62" x2="120" y2="95" stroke="#aaa" stroke-width="2" marker-end="url(#a3)"/>
+  <line x1="320" y1="62" x2="380" y2="95" stroke="#aaa" stroke-width="2" marker-end="url(#a3)"/>
+  <rect x="30" y="96" width="175" height="55" rx="6" fill="#e3f0ff" stroke="#1565c0" stroke-width="2"/>
+  <text x="117" y="118" text-anchor="middle" fill="#1565c0" font-family="Arial" font-weight="700" font-size="12">Car extends Vehicle</text>
+  <text x="117" y="136" text-anchor="middle" fill="#555" font-family="Courier New" font-size="10">doors, honk()</text>
+  <rect x="295" y="96" width="175" height="55" rx="6" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+  <text x="382" y="118" text-anchor="middle" fill="#2e7d32" font-family="Arial" font-weight="700" font-size="12">Bike extends Vehicle</text>
+  <text x="382" y="136" text-anchor="middle" fill="#555" font-family="Courier New" font-size="10">type, wheelie()</text>
+  <line x1="117" y1="153" x2="117" y2="168" stroke="#aaa" stroke-width="2" marker-end="url(#a3)"/>
+  <rect x="30" y="168" width="175" height="10" rx="4" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="1"/>
+  <text x="117" y="177" text-anchor="middle" fill="#6a1b9a" font-family="Arial" font-size="9">ElectricCar extends Car</text>
+</svg>
 </div>
-`}},
-
-/* ────────────────────── INTERMEDIATE ────────────────────── */
-{
-  id:'t9', num:9, title:'Classes & Objects', icon:'🏗️', cat:'Intermediate',
-  shortDesc:'Blueprint vs real object — the foundation of OOP in Java',
-  content(){return `
-<div class="topic-hdr" data-icon="🏗️">
-  <div class="t-badge">Topic 09 · Intermediate</div>
-  <h1>Classes &amp; Objects</h1>
-  <p>The heart of Java — everything in Java is an Object!</p>
-</div>
-
-<div class="section sec-orange">
-  <div class="section-head">🏗️ Class = Blueprint, Object = Real Thing</div>
-  <div class="section-body">
-    <div class="analogy"><b>💡 House Blueprint Analogy:</b>
-      🏠 <strong>Class</strong> = the blueprint/design on paper<br>
-      🏡 <strong>Object</strong> = the actual house built from that blueprint<br><br>
-      One blueprint → many different houses. Each house is its own object with its own colour, owner, address.
-    </div>
-    <div class="diagram">
-      <div class="diagram-title">One Class → Many Objects</div>
-      <svg viewBox="0 0 600 170" xmlns="http://www.w3.org/2000/svg">
-        <defs><marker id="ar4" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0L0,6L7,3z" fill="#aaa" stroke-dasharray="none"/></marker></defs>
-        <rect x="5" y="40" width="155" height="100" rx="8" fill="#1a1a2e" stroke="#e8690b" stroke-width="2.5"/>
-        <rect x="5" y="40" width="155" height="30" rx="8" fill="#e8690b"/>
-        <rect x="5" y="58" width="155" height="12" fill="#e8690b"/>
-        <text x="82" y="61" text-anchor="middle" fill="#fff" font-family="Arial" font-weight="700" font-size="13">class Car</text>
-        <text x="82" y="90" text-anchor="middle" fill="#aaa" font-family="Courier New" font-size="11">String brand;</text>
-        <text x="82" y="107" text-anchor="middle" fill="#aaa" font-family="Courier New" font-size="11">int speed;</text>
-        <text x="82" y="124" text-anchor="middle" fill="#c3e88d" font-family="Courier New" font-size="11">void drive(){}</text>
-        <text x="82" y="152" text-anchor="middle" fill="#e8690b" font-family="Arial" font-size="11" font-weight="700">BLUEPRINT</text>
-        <line x1="164" y1="72" x2="208" y2="55" stroke="#bbb" stroke-width="1.5" stroke-dasharray="5" marker-end="url(#ar4)"/>
-        <line x1="164" y1="90" x2="208" y2="100" stroke="#bbb" stroke-width="1.5" stroke-dasharray="5" marker-end="url(#ar4)"/>
-        <line x1="164" y1="115" x2="208" y2="148" stroke="#bbb" stroke-width="1.5" stroke-dasharray="5" marker-end="url(#ar4)"/>
-        <rect x="210" y="10" width="120" height="70" rx="8" fill="#e3f0ff" stroke="#1565c0" stroke-width="2"/>
-        <text x="270" y="32" text-anchor="middle" fill="#1565c0" font-family="Arial" font-weight="700" font-size="11">car1 (object)</text>
-        <text x="270" y="50" text-anchor="middle" fill="#555" font-family="Courier New" font-size="10">brand="Toyota"</text>
-        <text x="270" y="66" text-anchor="middle" fill="#555" font-family="Courier New" font-size="10">speed=120</text>
-        <rect x="210" y="88" width="120" height="70" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
-        <text x="270" y="110" text-anchor="middle" fill="#2e7d32" font-family="Arial" font-weight="700" font-size="11">car2 (object)</text>
-        <text x="270" y="128" text-anchor="middle" fill="#555" font-family="Courier New" font-size="10">brand="Honda"</text>
-        <text x="270" y="144" text-anchor="middle" fill="#555" font-family="Courier New" font-size="10">speed=100</text>
-        <rect x="356" y="50" width="120" height="70" rx="8" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="2"/>
-        <text x="416" y="72" text-anchor="middle" fill="#6a1b9a" font-family="Arial" font-weight="700" font-size="11">car3 (object)</text>
-        <text x="416" y="90" text-anchor="middle" fill="#555" font-family="Courier New" font-size="10">brand="BMW"</text>
-        <text x="416" y="106" text-anchor="middle" fill="#555" font-family="Courier New" font-size="10">speed=200</text>
-      </svg>
-    </div>
-  </div>
-</div>
-
-<div class="section sec-green">
-  <div class="section-head">💻 Code — Student Class</div>
-  <div class="section-body">
-    <div class="rw"><b>🏫 Real World: Student Management System</b></div>
-    <div class="code-wrap"><div class="code-label">Java Code</div>
-    <pre><span class="cmt">// The CLASS — blueprint</span>
-<span class="kw">class</span> <span class="cls">Student</span> {
-    <span class="cls">String</span> name;
-    <span class="kw">int</span>    age;
-    <span class="kw">double</span> marks;
-
-    <span class="kw">void</span> <span class="fn">introduce</span>() {
-        <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Hi! I am "</span> + name +
-            <span class="str">", age "</span> + age + <span class="str">", marks: "</span> + marks);
-    }
+<div class="cl">Java Program</div>
+<pre><span class="kw">class</span> <span class="cls">Vehicle</span> {
+    <span class="cls">String</span> brand; <span class="kw">int</span> speed;
+    <span class="cls">Vehicle</span>(<span class="cls">String</span> b, <span class="kw">int</span> s){ brand=b; speed=s; }
+    <span class="kw">void</span> <span class="fn">start</span>(){ <span class="cls">System</span>.out.<span class="fn">println</span>(brand+<span class="str">" starting..."</span>); }
+    <span class="kw">void</span> <span class="fn">info</span>() { <span class="cls">System</span>.out.<span class="fn">println</span>(brand+<span class="str">" | Speed: "</span>+speed); }
 }
 
-<span class="cmt">// Main — create objects from the blueprint</span>
-<span class="kw">public class</span> <span class="cls">Main</span> {
-    <span class="kw">public static void</span> <span class="fn">main</span>(<span class="cls">String</span>[] args) {
-        <span class="cls">Student</span> s1 = <span class="kw">new</span> <span class="cls">Student</span>(); <span class="cmt">// create object</span>
-        s1.name  = <span class="str">"Rahul"</span>;
-        s1.age   = <span class="num">16</span>;
-        s1.marks = <span class="num">88.5</span>;
-
-        <span class="cls">Student</span> s2 = <span class="kw">new</span> <span class="cls">Student</span>();
-        s2.name  = <span class="str">"Priya"</span>;
-        s2.age   = <span class="num">15</span>;
-        s2.marks = <span class="num">95.0</span>;
-
-        s1.<span class="fn">introduce</span>();
-        s2.<span class="fn">introduce</span>();
-    }
-}</pre></div>
-    <div class="out-wrap"><div class="out-label">▶ Output</div><div class="out-box">Hi! I am Rahul, age 16, marks: 88.5<br>Hi! I am Priya, age 15, marks: 95.0</div></div>
-  </div>
-</div>
-
-<div class="section sec-blue">
-  <div class="section-head">🔧 Constructors — Auto-Setup When Object is Created</div>
-  <div class="section-body">
-    <p>A <strong>constructor</strong> runs automatically when you create an object with <code>new</code>. Use it to set values right away.</p>
-    <div class="code-wrap"><div class="code-label">Java Code</div>
-    <pre><span class="kw">class</span> <span class="cls">Student</span> {
-    <span class="cls">String</span> name;
-    <span class="kw">int</span>    age;
-
-    <span class="cmt">// Constructor — same name as class, no return type</span>
-    <span class="cls">Student</span>(<span class="cls">String</span> n, <span class="kw">int</span> a) {
-        name = n;
-        age  = a;
-    }
-    <span class="kw">void</span> <span class="fn">show</span>() {
-        <span class="cls">System</span>.out.<span class="fn">println</span>(name + <span class="str">" is "</span> + age + <span class="str">" years old"</span>);
-    }
+<span class="kw">class</span> <span class="cls">Car</span> <span class="kw">extends</span> <span class="cls">Vehicle</span> {
+    <span class="kw">int</span> doors;
+    <span class="cls">Car</span>(<span class="cls">String</span> b, <span class="kw">int</span> s, <span class="kw">int</span> d){ <span class="kw">super</span>(b,s); doors=d; }
+    <span class="kw">void</span> <span class="fn">honk</span>(){ <span class="cls">System</span>.out.<span class="fn">println</span>(brand+<span class="str">" beeps!"</span>); }
 }
 
-<span class="cls">Student</span> s1 = <span class="kw">new</span> <span class="cls">Student</span>(<span class="str">"Rahul"</span>, <span class="num">16</span>); <span class="cmt">// calls constructor</span>
-s1.<span class="fn">show</span>();</pre></div>
-    <div class="out-wrap"><div class="out-label">▶ Output</div><div class="out-box">Rahul is 16 years old</div></div>
-  </div>
-</div>
-`}},
-
-/* ────────────────── */
-{
-  id:'t10', num:10, title:'Inheritance', icon:'👨‍👦', cat:'Intermediate',
-  shortDesc:'Child class inherits from parent — extends, super, method overriding',
-  content(){return `
-<div class="topic-hdr" data-icon="👨‍👦">
-  <div class="t-badge">Topic 10 · Intermediate</div>
-  <h1>Inheritance</h1>
-  <p>A child class automatically gets everything from its parent class!</p>
-</div>
-
-<div class="section sec-orange">
-  <div class="section-head">👨‍👦 What is Inheritance?</div>
-  <div class="section-body">
-    <div class="analogy"><b>💡 Real Life Analogy:</b>
-      👨 <strong>Parent (Animal)</strong>: has name, can eat, can sleep<br>
-      🐕 <strong>Child (Dog)</strong>: inherits eat+sleep from Animal, adds bark()<br>
-      🐱 <strong>Child (Cat)</strong>: inherits eat+sleep from Animal, adds meow()<br><br>
-      Dog and Cat get eat() and sleep() for FREE — no need to rewrite them!
-    </div>
-    <div class="diagram">
-      <div class="diagram-title">Inheritance Tree — parent to children</div>
-      <svg viewBox="0 0 520 190" xmlns="http://www.w3.org/2000/svg">
-        <defs><marker id="ar5" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0L0,6L8,3z" fill="#888"/></marker></defs>
-        <rect x="160" y="5" width="200" height="68" rx="8" fill="#e8690b" stroke="#c75b00" stroke-width="2.5"/>
-        <text x="260" y="28" text-anchor="middle" fill="#fff" font-family="Arial" font-weight="700" font-size="13">Animal (Parent)</text>
-        <text x="260" y="46" text-anchor="middle" fill="#ffe" font-family="Courier New" font-size="11">name, age</text>
-        <text x="260" y="63" text-anchor="middle" fill="#ffe0b2" font-family="Courier New" font-size="11">eat()  sleep()</text>
-        <line x1="210" y1="74" x2="140" y2="120" stroke="#aaa" stroke-width="2" marker-end="url(#ar5)"/>
-        <line x1="260" y1="74" x2="260" y2="118" stroke="#aaa" stroke-width="2" marker-end="url(#ar5)"/>
-        <line x1="310" y1="74" x2="378" y2="120" stroke="#aaa" stroke-width="2" marker-end="url(#ar5)"/>
-        <rect x="45" y="122" width="150" height="58" rx="8" fill="#e3f0ff" stroke="#1565c0" stroke-width="2"/>
-        <text x="120" y="142" text-anchor="middle" fill="#1565c0" font-family="Arial" font-weight="700" font-size="12">Dog (Child)</text>
-        <text x="120" y="158" text-anchor="middle" fill="#555" font-family="Courier New" font-size="10">+ bark()</text>
-        <text x="120" y="173" text-anchor="middle" fill="#888" font-family="Arial" font-size="9">inherits eat,sleep</text>
-        <rect x="183" y="122" width="150" height="58" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
-        <text x="258" y="142" text-anchor="middle" fill="#2e7d32" font-family="Arial" font-weight="700" font-size="12">Cat (Child)</text>
-        <text x="258" y="158" text-anchor="middle" fill="#555" font-family="Courier New" font-size="10">+ meow()</text>
-        <text x="258" y="173" text-anchor="middle" fill="#888" font-family="Arial" font-size="9">inherits eat,sleep</text>
-        <rect x="322" y="122" width="150" height="58" rx="8" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="2"/>
-        <text x="397" y="142" text-anchor="middle" fill="#6a1b9a" font-family="Arial" font-weight="700" font-size="12">Bird (Child)</text>
-        <text x="397" y="158" text-anchor="middle" fill="#555" font-family="Courier New" font-size="10">+ fly()</text>
-        <text x="397" y="173" text-anchor="middle" fill="#888" font-family="Arial" font-size="9">inherits eat,sleep</text>
-      </svg>
-    </div>
-  </div>
-</div>
-
-<div class="section sec-green">
-  <div class="section-head">💻 Inheritance Code Example</div>
-  <div class="section-body">
-    <div class="code-wrap"><div class="code-label">Java Code</div>
-    <pre><span class="cmt">// PARENT CLASS</span>
-<span class="kw">class</span> <span class="cls">Animal</span> {
-    <span class="cls">String</span> name;
-    <span class="kw">void</span> <span class="fn">eat</span>()   { <span class="cls">System</span>.out.<span class="fn">println</span>(name + <span class="str">" is eating"</span>); }
-    <span class="kw">void</span> <span class="fn">sleep</span>() { <span class="cls">System</span>.out.<span class="fn">println</span>(name + <span class="str">" is sleeping"</span>); }
+<span class="kw">class</span> <span class="cls">ElectricCar</span> <span class="kw">extends</span> <span class="cls">Car</span> {
+    <span class="kw">int</span> batteryKm;
+    <span class="cls">ElectricCar</span>(<span class="cls">String</span> b, <span class="kw">int</span> s, <span class="kw">int</span> d, <span class="kw">int</span> km){ <span class="kw">super</span>(b,s,d); batteryKm=km; }
+    <span class="kw">void</span> <span class="fn">charge</span>(){ <span class="cls">System</span>.out.<span class="fn">println</span>(brand+<span class="str">" charging ⚡ Range:"</span>+batteryKm+<span class="str">"km"</span>); }
 }
 
-<span class="cmt">// CHILD CLASS — 'extends' = inherit from Animal</span>
-<span class="kw">class</span> <span class="cls">Dog</span> <span class="kw">extends</span> <span class="cls">Animal</span> {
-    <span class="kw">void</span> <span class="fn">bark</span>() { <span class="cls">System</span>.out.<span class="fn">println</span>(name + <span class="str">" says: Woof!"</span>); }
+<span class="cls">ElectricCar</span> t = <span class="kw">new</span> <span class="cls">ElectricCar</span>(<span class="str">"Tesla"</span>, <span class="num">250</span>, <span class="num">4</span>, <span class="num">500</span>);
+t.<span class="fn">start</span>(); <span class="cmt">// from Vehicle</span>
+t.<span class="fn">honk</span>();  <span class="cmt">// from Car</span>
+t.<span class="fn">info</span>();  <span class="cmt">// from Vehicle</span>
+t.<span class="fn">charge</span>(); <span class="cmt">// own method</span></pre>
+<div class="ol">Output</div>
+<div class="ob">Tesla starting...<br>Tesla beeps!<br>Tesla | Speed: 250<br>Tesla charging ⚡ Range:500km</div>
+</div></div>
+
+<div class="sec pu"><div class="sh">🎯 Interview Questions — OOP</div><div class="sb2">
+<h3>Q1. What are the 4 pillars of OOP?</h3>
+<p>1. <strong>Encapsulation</strong> — Bundling data + methods, hiding internal state using private.<br>
+2. <strong>Inheritance</strong> — Child class reuses parent's code using extends.<br>
+3. <strong>Polymorphism</strong> — Same method name, different behavior (overloading + overriding).<br>
+4. <strong>Abstraction</strong> — Hiding implementation details, showing only what's needed (abstract class, interface).</p>
+<h3>Q2. Can Java have multiple inheritance?</h3>
+<p><strong>No</strong> for classes — Java does NOT support multiple class inheritance (to avoid the Diamond Problem). But a class can implement <strong>multiple interfaces</strong>, which is a form of multiple inheritance.</p>
+<h3>Q3. What is method overloading vs overriding?</h3>
+<table>
+  <tr><th>Overloading</th><th>Overriding</th></tr>
+  <tr><td>Same class, same name, different params</td><td>Parent + Child, same name, same params</td></tr>
+  <tr><td>Compile-time polymorphism</td><td>Runtime polymorphism</td></tr>
+  <tr><td>No @Override needed</td><td>Use @Override annotation</td></tr>
+</table>
+</div></div>
+`},
+
+{id:'t9',num:9,title:'String in Depth',icon:'🔤',cat:'Core Basics',
+shortDesc:'String methods, String vs StringBuffer vs StringBuilder, immutability, String pool',
+content:()=>`
+<div class="th" data-icon="🔤">
+  <div class="tbadge">Topic 09 · Core Basics</div>
+  <h1>String in Java — In Depth</h1>
+  <p>String is the most used class in Java — master every method!</p>
+</div>
+<div class="sec or"><div class="sh">🔒 String Immutability — Very Important!</div><div class="sb2">
+<p>String in Java is <strong>immutable</strong> — once created, it cannot be changed. Every modification creates a NEW String object!</p>
+<div class="dg"><div class="dg-t">String Pool and Immutability</div>
+<svg viewBox="0 0 580 160" xmlns="http://www.w3.org/2000/svg">
+  <rect x="5" y="10" width="250" height="140" rx="6" fill="#f5f5f5" stroke="#ccc" stroke-width="1.5"/>
+  <text x="130" y="28" text-anchor="middle" fill="#888" font-family="Arial" font-size="11" font-weight="700">STACK</text>
+  <rect x="20" y="38" width="80" height="28" rx="4" fill="#e3f0ff" stroke="#1565c0" stroke-width="1.5"/>
+  <text x="60" y="56" text-anchor="middle" fill="#1565c0" font-family="Courier New" font-size="11">s1</text>
+  <rect x="20" y="78" width="80" height="28" rx="4" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.5"/>
+  <text x="60" y="96" text-anchor="middle" fill="#2e7d32" font-family="Courier New" font-size="11">s2</text>
+  <rect x="20" y="118" width="80" height="28" rx="4" fill="#fff3e8" stroke="#e8690b" stroke-width="1.5"/>
+  <text x="60" y="136" text-anchor="middle" fill="#e8690b" font-family="Courier New" font-size="11">s3</text>
+  <rect x="310" y="10" width="260" height="140" rx="6" fill="#fff8e1" stroke="#f9a825" stroke-width="1.5"/>
+  <text x="440" y="28" text-anchor="middle" fill="#e65100" font-family="Arial" font-size="11" font-weight="700">HEAP — String Pool</text>
+  <rect x="330" y="35" width="100" height="28" rx="4" fill="#fff" stroke="#1565c0" stroke-width="2"/>
+  <text x="380" y="53" text-anchor="middle" fill="#333" font-family="Courier New" font-size="11">"Hello"</text>
+  <rect x="330" y="75" width="100" height="28" rx="4" fill="#fff" stroke="#2e7d32" stroke-width="2"/>
+  <text x="380" y="93" text-anchor="middle" fill="#333" font-family="Courier New" font-size="11">"World"</text>
+  <rect x="460" y="115" width="100" height="28" rx="4" fill="#fff" stroke="#e8690b" stroke-width="2"/>
+  <text x="510" y="133" text-anchor="middle" fill="#333" font-family="Courier New" font-size="11">"Java"</text>
+  <defs><marker id="a4" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0L0,6L7,3z" fill="#888"/></marker></defs>
+  <line x1="103" y1="52" x2="328" y2="52" stroke="#1565c0" stroke-width="1.5" marker-end="url(#a4)"/>
+  <line x1="103" y1="92" x2="328" y2="92" stroke="#2e7d32" stroke-width="1.5" marker-end="url(#a4)"/>
+  <line x1="103" y1="132" x2="458" y2="130" stroke="#e8690b" stroke-width="1.5" marker-end="url(#a4)"/>
+</svg>
+</div>
+<div class="imp"><b>🔥 Interview: Why is String immutable?</b>1) Security — passwords, URLs can't be changed after creation. 2) Thread Safety — immutable objects are safe in multithreading. 3) String Pool — JVM reuses Strings to save memory.</div>
+</div></div>
+
+<div class="sec bl"><div class="sh">📊 All Important String Methods</div><div class="sb2">
+<div class="cl">Java Program — All methods demo</div>
+<pre><span class="cls">String</span> s = <span class="str">"Hello World Java"</span>;
+<span class="cls">System</span>.out.<span class="fn">println</span>(s.<span class="fn">length</span>());              <span class="cmt">// 16</span>
+<span class="cls">System</span>.out.<span class="fn">println</span>(s.<span class="fn">charAt</span>(<span class="num">0</span>));             <span class="cmt">// H</span>
+<span class="cls">System</span>.out.<span class="fn">println</span>(s.<span class="fn">indexOf</span>(<span class="str">"World"</span>));       <span class="cmt">// 6</span>
+<span class="cls">System</span>.out.<span class="fn">println</span>(s.<span class="fn">lastIndexOf</span>(<span class="str">"a"</span>));      <span class="cmt">// 15</span>
+<span class="cls">System</span>.out.<span class="fn">println</span>(s.<span class="fn">substring</span>(<span class="num">6</span>, <span class="num">11</span>));      <span class="cmt">// World</span>
+<span class="cls">System</span>.out.<span class="fn">println</span>(s.<span class="fn">toUpperCase</span>());          <span class="cmt">// HELLO WORLD JAVA</span>
+<span class="cls">System</span>.out.<span class="fn">println</span>(s.<span class="fn">toLowerCase</span>());          <span class="cmt">// hello world java</span>
+<span class="cls">System</span>.out.<span class="fn">println</span>(s.<span class="fn">contains</span>(<span class="str">"World"</span>));      <span class="cmt">// true</span>
+<span class="cls">System</span>.out.<span class="fn">println</span>(s.<span class="fn">startsWith</span>(<span class="str">"Hello"</span>));    <span class="cmt">// true</span>
+<span class="cls">System</span>.out.<span class="fn">println</span>(s.<span class="fn">endsWith</span>(<span class="str">"Java"</span>));       <span class="cmt">// true</span>
+<span class="cls">System</span>.out.<span class="fn">println</span>(s.<span class="fn">replace</span>(<span class="str">"World"</span>,<span class="str">"India"</span>)); <span class="cmt">// Hello India Java</span>
+<span class="cls">System</span>.out.<span class="fn">println</span>(s.<span class="fn">isEmpty</span>());              <span class="cmt">// false</span>
+<span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"  hi  "</span>.<span class="fn">trim</span>());           <span class="cmt">// "hi"</span>
+
+<span class="cls">String</span>[] parts = <span class="str">"a,b,c,d"</span>.<span class="fn">split</span>(<span class="str">","</span>);
+<span class="cls">System</span>.out.<span class="fn">println</span>(parts.length);              <span class="cmt">// 4</span>
+<span class="cls">System</span>.out.<span class="fn">println</span>(<span class="cls">String</span>.<span class="fn">join</span>(<span class="str">"-"</span>,<span class="str">"a"</span>,<span class="str">"b"</span>,<span class="str">"c"</span>));<span class="cmt">// a-b-c</span></pre>
+</div></div>
+
+<div class="sec gr"><div class="sh">⚡ String vs StringBuffer vs StringBuilder</div><div class="sb2">
+<table>
+  <tr><th>Feature</th><th>String</th><th>StringBuffer</th><th>StringBuilder</th></tr>
+  <tr><td>Mutable?</td><td>❌ No</td><td>✅ Yes</td><td>✅ Yes</td></tr>
+  <tr><td>Thread Safe?</td><td>✅ Yes</td><td>✅ Yes (synchronized)</td><td>❌ No</td></tr>
+  <tr><td>Performance</td><td>Slow (new object each time)</td><td>Medium</td><td>⚡ Fastest</td></tr>
+  <tr><td>Use when</td><td>Fixed strings</td><td>Multi-thread modification</td><td>Single-thread modification</td></tr>
+</table>
+<div class="rw"><b>🔥 Real World: Building a large report string — use StringBuilder!</b></div>
+<div class="cl">Java Program</div>
+<pre><span class="cls">StringBuilder</span> sb = <span class="kw">new</span> <span class="cls">StringBuilder</span>();
+<span class="kw">for</span>(<span class="kw">int</span> i=<span class="num">1</span>; i<=<span class="num">5</span>; i++){
+    sb.<span class="fn">append</span>(<span class="str">"Item "</span>).append(i).append(<span class="str">": Rs."</span>).append(i*<span class="num">100</span>).append(<span class="str">"\n"</span>);
 }
+sb.<span class="fn">insert</span>(<span class="num">0</span>, <span class="str">"=== Invoice ===\n"</span>);
+sb.<span class="fn">append</span>(<span class="str">"Total: Rs.1500"</span>);
+<span class="cls">System</span>.out.<span class="fn">println</span>(sb.<span class="fn">toString</span>());</pre>
+<div class="ol">Output</div>
+<div class="ob">=== Invoice ===<br>Item 1: Rs.100<br>Item 2: Rs.200<br>Item 3: Rs.300<br>Item 4: Rs.400<br>Item 5: Rs.500<br>Total: Rs.1500</div>
+</div></div>
+`},
 
-<span class="kw">class</span> <span class="cls">Cat</span> <span class="kw">extends</span> <span class="cls">Animal</span> {
-    <span class="kw">void</span> <span class="fn">meow</span>() { <span class="cls">System</span>.out.<span class="fn">println</span>(name + <span class="str">" says: Meow!"</span>); }
-}
-
-<span class="cmt">// MAIN</span>
-<span class="cls">Dog</span> d = <span class="kw">new</span> <span class="cls">Dog</span>();
-d.name = <span class="str">"Tommy"</span>;
-d.<span class="fn">eat</span>();    <span class="cmt">// inherited from Animal</span>
-d.<span class="fn">bark</span>();   <span class="cmt">// Dog's own method</span>
-
-<span class="cls">Cat</span> c = <span class="kw">new</span> <span class="cls">Cat</span>();
-c.name = <span class="str">"Whiskers"</span>;
-c.<span class="fn">sleep</span>();  <span class="cmt">// inherited from Animal</span>
-c.<span class="fn">meow</span>();   <span class="cmt">// Cat's own method</span></pre></div>
-    <div class="out-wrap"><div class="out-label">▶ Output</div><div class="out-box">Tommy is eating<br>Tommy says: Woof!<br>Whiskers is sleeping<br>Whiskers says: Meow!</div></div>
-  </div>
-</div>
-`}},
-
-/* ────────────────── */
-{
-  id:'t11', num:11, title:'Encapsulation', icon:'🔒', cat:'Intermediate',
-  shortDesc:'Hide data with private — control access with getters and setters',
-  content(){return `
-<div class="topic-hdr" data-icon="🔒">
-  <div class="t-badge">Topic 11 · Intermediate</div>
-  <h1>Encapsulation</h1>
-  <p>Protect your data — hide internals, show only what is needed!</p>
-</div>
-<div class="section sec-orange">
-  <div class="section-head">🔒 What is Encapsulation?</div>
-  <div class="section-body">
-    <div class="analogy"><b>💡 ATM Machine Analogy:</b>You put in your card and press buttons. You cannot see the bank's internal systems. The data is hidden (private) and you interact through buttons (public methods). That is encapsulation!</div>
-    <p>Make fields <strong>private</strong> → nobody can access them directly. Provide <strong>public getter/setter methods</strong> to read/write with validation.</p>
-  </div>
-</div>
-<div class="section sec-green">
-  <div class="section-head">💻 Bank Account — Real World Example</div>
-  <div class="section-body">
-    <div class="rw"><b>🏦 Real World: Protect a bank account balance</b></div>
-    <div class="code-wrap"><div class="code-label">Java Code</div>
-    <pre><span class="kw">public class</span> <span class="cls">BankAccount</span> {
-
-    <span class="kw">private double</span> balance;  <span class="cmt">// 🔒 private — nobody touches directly</span>
-
-    <span class="kw">public</span> <span class="fn">BankAccount</span>(<span class="kw">double</span> initial) { balance = initial; }
-
-    <span class="kw">public double</span> <span class="fn">getBalance</span>() { <span class="kw">return</span> balance; }
-
-    <span class="kw">public void</span> <span class="fn">deposit</span>(<span class="kw">double</span> amt) {
-        <span class="kw">if</span> (amt > <span class="num">0</span>) { balance += amt; <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Deposited: "</span> + amt); }
-        <span class="kw">else</span>          { <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Invalid amount!"</span>); }
-    }
-
-    <span class="kw">public void</span> <span class="fn">withdraw</span>(<span class="kw">double</span> amt) {
-        <span class="kw">if</span> (amt <= balance) { balance -= amt; <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Withdrawn: "</span> + amt); }
-        <span class="kw">else</span>                { <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Insufficient funds!"</span>); }
-    }
-}
-
-<span class="cls">BankAccount</span> acc = <span class="kw">new</span> <span class="cls">BankAccount</span>(<span class="num">1000</span>);
-acc.<span class="fn">deposit</span>(<span class="num">500</span>);
-acc.<span class="fn">withdraw</span>(<span class="num">200</span>);
-<span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Balance: "</span> + acc.<span class="fn">getBalance</span>());
-<span class="cmt">// acc.balance = 9999; ❌ ERROR — it's private!</span></pre></div>
-    <div class="out-wrap"><div class="out-label">▶ Output</div><div class="out-box">Deposited: 500.0<br>Withdrawn: 200.0<br>Balance: 1300.0</div></div>
-  </div>
-</div>
-`}},
-
-/* ────────────────── */
-{
-  id:'t12', num:12, title:'Exception Handling', icon:'🛡️', cat:'Intermediate',
-  shortDesc:'Catch errors gracefully — try, catch, finally, throw',
-  content(){return `
-<div class="topic-hdr" data-icon="🛡️">
-  <div class="t-badge">Topic 12 · Intermediate</div>
+{id:'t10',num:10,title:'Exception Handling',icon:'🛡️',cat:'Core Basics',
+shortDesc:'try-catch-finally, checked vs unchecked, custom exceptions, throw vs throws',
+content:()=>`
+<div class="th" data-icon="🛡️">
+  <div class="tbadge">Topic 10 · Core Basics</div>
   <h1>Exception Handling</h1>
-  <p>Catch errors before they crash your program!</p>
+  <p>Handle errors gracefully — don't let your program crash!</p>
 </div>
-<div class="section sec-orange">
-  <div class="section-head">🛡️ What is an Exception?</div>
-  <div class="section-body">
-    <div class="analogy"><b>💡 GPS Analogy:</b>🚗 Driving to a destination (running a program). 🚧 Road block ahead (exception occurs)!<br>Without handling: car stops, everyone panics ❌<br>With handling: GPS reroutes automatically ✅</div>
-    <table class="nice">
-      <tr><th>Exception</th><th>When it happens</th></tr>
-      <tr><td><code>ArithmeticException</code></td><td>Division by zero: <code>5 / 0</code></td></tr>
-      <tr><td><code>NullPointerException</code></td><td>Using a variable that is null</td></tr>
-      <tr><td><code>ArrayIndexOutOfBoundsException</code></td><td>Accessing arr[10] when size is 5</td></tr>
-      <tr><td><code>NumberFormatException</code></td><td>Parsing "abc" as a number</td></tr>
-    </table>
-  </div>
+<div class="sec or"><div class="sh">🛡️ Exception Hierarchy</div><div class="sb2">
+<div class="dg"><div class="dg-t">Java Exception Hierarchy</div>
+<svg viewBox="0 0 600 200" xmlns="http://www.w3.org/2000/svg">
+  <defs><marker id="a5" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0L0,6L7,3z" fill="#aaa"/></marker></defs>
+  <rect x="220" y="5" width="160" height="32" rx="6" fill="#e8690b" stroke="#c75b00" stroke-width="2"/>
+  <text x="300" y="25" text-anchor="middle" fill="#fff" font-family="Arial" font-weight="700" font-size="12">Throwable</text>
+  <line x1="220" y1="37" x2="140" y2="65" stroke="#aaa" stroke-width="2" marker-end="url(#a5)"/>
+  <line x1="380" y1="37" x2="460" y2="65" stroke="#aaa" stroke-width="2" marker-end="url(#a5)"/>
+  <rect x="60" y="65" width="160" height="32" rx="6" fill="#e3f0ff" stroke="#1565c0" stroke-width="2"/>
+  <text x="140" y="85" text-anchor="middle" fill="#1565c0" font-family="Arial" font-weight="700" font-size="12">Exception</text>
+  <rect x="380" y="65" width="160" height="32" rx="6" fill="#ffebee" stroke="#c62828" stroke-width="2"/>
+  <text x="460" y="85" text-anchor="middle" fill="#c62828" font-family="Arial" font-weight="700" font-size="12">Error (serious)</text>
+  <text x="460" y="108" text-anchor="middle" fill="#888" font-family="Arial" font-size="10">OutOfMemoryError</text>
+  <text x="460" y="121" text-anchor="middle" fill="#888" font-family="Arial" font-size="10">StackOverflowError</text>
+  <line x1="100" y1="97" x2="60" y2="130" stroke="#aaa" stroke-width="2" marker-end="url(#a5)"/>
+  <line x1="180" y1="97" x2="220" y2="130" stroke="#aaa" stroke-width="2" marker-end="url(#a5)"/>
+  <rect x="5" y="130" width="150" height="60" rx="6" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+  <text x="80" y="150" text-anchor="middle" fill="#2e7d32" font-family="Arial" font-weight="700" font-size="11">Checked Exception</text>
+  <text x="80" y="166" text-anchor="middle" fill="#555" font-family="Arial" font-size="10">IOException</text>
+  <text x="80" y="180" text-anchor="middle" fill="#555" font-family="Arial" font-size="10">SQLException</text>
+  <rect x="175" y="130" width="160" height="60" rx="6" fill="#fff3e8" stroke="#e8690b" stroke-width="2"/>
+  <text x="255" y="150" text-anchor="middle" fill="#e8690b" font-family="Arial" font-weight="700" font-size="11">Unchecked (Runtime)</text>
+  <text x="255" y="166" text-anchor="middle" fill="#555" font-family="Arial" font-size="10">NullPointerException</text>
+  <text x="255" y="180" text-anchor="middle" fill="#555" font-family="Arial" font-size="10">ArrayIndexOutOfBounds</text>
+</svg>
 </div>
-<div class="section sec-green">
-  <div class="section-head">💻 try / catch / finally</div>
-  <div class="section-body">
-    <div class="rw"><b>🏧 Real World: Safe Division — handles divide by zero</b></div>
-    <div class="code-wrap"><div class="code-label">Java Code</div>
-    <pre><span class="kw">int</span>[] nums = {<span class="num">10</span>, <span class="num">5</span>, <span class="num">0</span>, <span class="num">2</span>};
+</div></div>
+<div class="sec bl"><div class="sh">💻 try-catch-finally — Complete Program</div><div class="sb2">
+<div class="rw"><b>🏦 Real World: Bank transfer — handle all possible errors</b></div>
+<div class="cl">Java Program</div>
+<pre><span class="kw">public class</span> <span class="cls">BankTransfer</span> {
+    <span class="kw">static void</span> <span class="fn">transfer</span>(<span class="kw">double</span> balance, <span class="kw">double</span> amount) {
+        <span class="kw">try</span> {
+            <span class="kw">if</span>(amount <= <span class="num">0</span>)
+                <span class="kw">throw new</span> <span class="cls">IllegalArgumentException</span>(<span class="str">"Amount must be > 0"</span>);
+            <span class="kw">if</span>(amount > balance)
+                <span class="kw">throw new</span> <span class="cls">ArithmeticException</span>(<span class="str">"Insufficient balance"</span>);
 
-<span class="kw">for</span> (<span class="kw">int</span> n : nums) {
-    <span class="kw">try</span> {
-        <span class="kw">int</span> result = <span class="num">100</span> / n;
-        <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"100 / "</span> + n + <span class="str">" = "</span> + result);
-    } <span class="kw">catch</span> (<span class="cls">ArithmeticException</span> e) {
-        <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Cannot divide by zero!"</span>);
-    } <span class="kw">finally</span> {
-        <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"--- done ---"</span>); <span class="cmt">// ALWAYS runs</span>
+            balance -= amount;
+            <span class="cls">System</span>.out.<span class="fn">printf</span>(<span class="str">"Transferred Rs.%.0f. Remaining: Rs.%.0f%n"</span>, amount, balance);
+
+        } <span class="kw">catch</span>(<span class="cls">IllegalArgumentException</span> e){
+            <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Input Error: "</span> + e.<span class="fn">getMessage</span>());
+        } <span class="kw">catch</span>(<span class="cls">ArithmeticException</span> e){
+            <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Transaction Error: "</span> + e.<span class="fn">getMessage</span>());
+        } <span class="kw">finally</span> {
+            <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"--- Transaction log saved ---"</span>);
+        }
     }
-}</pre></div>
-    <div class="out-wrap"><div class="out-label">▶ Output</div><div class="out-box">100 / 10 = 10<br>--- done ---<br>100 / 5 = 20<br>--- done ---<br>Cannot divide by zero!<br>--- done ---<br>100 / 2 = 50<br>--- done ---</div></div>
-  </div>
-</div>
-`}},
 
-/* ────────────────────── ADVANCED ────────────────────── */
-{
-  id:'t13', num:13, title:'Collections (List, Set, Map)', icon:'🗂️', cat:'Advanced',
-  shortDesc:'ArrayList, HashSet, HashMap — powerful dynamic data structures',
-  content(){return `
-<div class="topic-hdr" data-icon="🗂️">
-  <div class="t-badge">Topic 13 · Advanced</div>
-  <h1>Collections</h1>
-  <p>Dynamic, flexible, powerful — way better than arrays!</p>
-</div>
-<div class="section sec-orange">
-  <div class="section-head">🗂️ Why Collections?</div>
-  <div class="section-body">
-    <p>Arrays have FIXED size. Collections <strong>grow and shrink automatically</strong>!</p>
-    <table class="nice">
-      <tr><th>Collection</th><th>Like a...</th><th>Key Feature</th></tr>
-      <tr><td><code>ArrayList</code></td><td>Ordered list</td><td>Keeps order, allows duplicates, fast index access</td></tr>
-      <tr><td><code>HashSet</code></td><td>Bag of unique items</td><td>NO duplicates allowed</td></tr>
-      <tr><td><code>HashMap</code></td><td>Dictionary / address book</td><td>Key → Value pairs</td></tr>
-    </table>
-  </div>
-</div>
-<div class="section sec-blue">
-  <div class="section-head">1️⃣ ArrayList — Ordered Resizable List</div>
-  <div class="section-body">
-    <div class="rw"><b>🛒 Real World: Shopping Wishlist App</b></div>
-    <div class="code-wrap"><div class="code-label">Java Code</div>
-    <pre><span class="kw">import</span> java.util.ArrayList;
-<span class="cls">ArrayList</span>&lt;<span class="cls">String</span>&gt; list = <span class="kw">new</span> <span class="cls">ArrayList</span>&lt;&gt;();
-list.<span class="fn">add</span>(<span class="str">"Phone"</span>);
-list.<span class="fn">add</span>(<span class="str">"Laptop"</span>);
-list.<span class="fn">add</span>(<span class="str">"Phone"</span>);  <span class="cmt">// duplicate — allowed!</span>
-<span class="cls">System</span>.out.<span class="fn">println</span>(list);            <span class="cmt">// [Phone, Laptop, Phone]</span>
-<span class="cls">System</span>.out.<span class="fn">println</span>(list.<span class="fn">get</span>(<span class="num">1</span>));      <span class="cmt">// Laptop</span>
-list.<span class="fn">remove</span>(<span class="str">"Laptop"</span>);
-<span class="cls">System</span>.out.<span class="fn">println</span>(list);            <span class="cmt">// [Phone, Phone]</span>
-<span class="kw">for</span> (<span class="cls">String</span> s : list) <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"→ "</span> + s);</pre></div>
-    <div class="out-wrap"><div class="out-label">▶ Output</div><div class="out-box">[Phone, Laptop, Phone]<br>Laptop<br>[Phone, Phone]<br>→ Phone<br>→ Phone</div></div>
-  </div>
-</div>
-<div class="section sec-green">
-  <div class="section-head">2️⃣ HashSet — No Duplicates!</div>
-  <div class="section-body">
-    <div class="code-wrap"><div class="code-label">Java Code</div>
-    <pre><span class="kw">import</span> java.util.HashSet;
-<span class="cls">HashSet</span>&lt;<span class="cls">String</span>&gt; tags = <span class="kw">new</span> <span class="cls">HashSet</span>&lt;&gt;();
-tags.<span class="fn">add</span>(<span class="str">"java"</span>);
-tags.<span class="fn">add</span>(<span class="str">"coding"</span>);
-tags.<span class="fn">add</span>(<span class="str">"java"</span>);  <span class="cmt">// IGNORED — duplicate!</span>
-<span class="cls">System</span>.out.<span class="fn">println</span>(tags);  <span class="cmt">// [java, coding] — only 2 items</span></pre></div>
-    <div class="out-wrap"><div class="out-label">▶ Output</div><div class="out-box">[coding, java]</div></div>
-  </div>
-</div>
-<div class="section sec-purple">
-  <div class="section-head">3️⃣ HashMap — Key → Value</div>
-  <div class="section-body">
-    <div class="rw"><b>📱 Real World: Phone Contacts — name maps to number</b></div>
-    <div class="code-wrap"><div class="code-label">Java Code</div>
-    <pre><span class="kw">import</span> java.util.HashMap;
-<span class="cls">HashMap</span>&lt;<span class="cls">String</span>,<span class="cls">String</span>&gt; contacts = <span class="kw">new</span> <span class="cls">HashMap</span>&lt;&gt;();
-contacts.<span class="fn">put</span>(<span class="str">"Rahul"</span>, <span class="str">"9876543210"</span>);
-contacts.<span class="fn">put</span>(<span class="str">"Priya"</span>, <span class="str">"9123456789"</span>);
-<span class="cls">System</span>.out.<span class="fn">println</span>(contacts.<span class="fn">get</span>(<span class="str">"Rahul"</span>)); <span class="cmt">// 9876543210</span>
-<span class="kw">for</span> (<span class="cls">String</span> name : contacts.<span class="fn">keySet</span>())
-    <span class="cls">System</span>.out.<span class="fn">println</span>(name + <span class="str">" → "</span> + contacts.<span class="fn">get</span>(name));</pre></div>
-    <div class="out-wrap"><div class="out-label">▶ Output</div><div class="out-box">9876543210<br>Rahul → 9876543210<br>Priya → 9123456789</div></div>
-  </div>
-</div>
-`}},
+    <span class="kw">public static void</span> <span class="fn">main</span>(<span class="cls">String</span>[] args) {
+        <span class="fn">transfer</span>(<span class="num">5000</span>, <span class="num">2000</span>);  <span class="cmt">// OK</span>
+        <span class="fn">transfer</span>(<span class="num">5000</span>, <span class="num">8000</span>);  <span class="cmt">// Insufficient</span>
+        <span class="fn">transfer</span>(<span class="num">5000</span>, -<span class="num">100</span>);  <span class="cmt">// Invalid</span>
+    }
+}</pre>
+<div class="ol">Output</div>
+<div class="ob">Transferred Rs.2000. Remaining: Rs.3000<br>--- Transaction log saved ---<br>Transaction Error: Insufficient balance<br>--- Transaction log saved ---<br>Input Error: Amount must be > 0<br>--- Transaction log saved ---</div>
+</div></div>
+<div class="sec pu"><div class="sh">🎯 Interview Questions</div><div class="sb2">
+<h3>Q1. Checked vs Unchecked Exceptions?</h3>
+<table>
+  <tr><th>Checked</th><th>Unchecked</th></tr>
+  <tr><td>Checked at compile time</td><td>Checked at runtime</td></tr>
+  <tr><td>Must handle with try-catch or throws</td><td>No compulsion to handle</td></tr>
+  <tr><td>IOException, SQLException</td><td>NullPointerException, ArrayIndexOutOfBounds</td></tr>
+</table>
+<h3>Q2. What is finally block? When does it NOT execute?</h3>
+<p>finally block <strong>always executes</strong> — whether exception occurred or not. It doesn't execute only when: <code>System.exit()</code> is called or JVM crashes.</p>
+<h3>Q3. throw vs throws?</h3>
+<p><strong>throw</strong>: actually throws an exception object: <code>throw new Exception("msg");</code><br>
+<strong>throws</strong>: declares that a method might throw an exception: <code>void method() throws IOException</code></p>
+</div></div>
+`},
 
-{
-  id:'t14', num:14, title:'String Methods', icon:'🔤', cat:'Beginner',
-  shortDesc:'Built-in String methods — length, split, replace, contains and more',
-  content(){return `
-<div class="topic-hdr" data-icon="🔤">
-  <div class="t-badge">Topic 14 · Beginner</div>
-  <h1>String Methods</h1>
-  <p>Strings have powerful built-in methods — let's explore all of them!</p>
+{id:'t11',num:11,title:'Collections Framework',icon:'🗂️',cat:'Collections',
+shortDesc:'ArrayList, LinkedList, HashSet, TreeSet, HashMap, TreeMap — all with diagrams',
+content:()=>`
+<div class="th" data-icon="🗂️">
+  <div class="tbadge">Topic 11 · Collections</div>
+  <h1>Collections Framework</h1>
+  <p>The most powerful set of data structures in Java!</p>
 </div>
-<div class="section sec-orange">
-  <div class="section-head">📋 Most Important String Methods</div>
-  <div class="section-body">
-    <table class="nice">
-      <tr><th>Method</th><th>What it does</th><th>Example</th><th>Result</th></tr>
-      <tr><td><code>length()</code></td><td>Count characters</td><td><code>"Hello".length()</code></td><td>5</td></tr>
-      <tr><td><code>charAt(i)</code></td><td>Get char at index</td><td><code>"Java".charAt(1)</code></td><td>'a'</td></tr>
-      <tr><td><code>toUpperCase()</code></td><td>ALL CAPS</td><td><code>"hi".toUpperCase()</code></td><td>"HI"</td></tr>
-      <tr><td><code>toLowerCase()</code></td><td>all small</td><td><code>"HI".toLowerCase()</code></td><td>"hi"</td></tr>
-      <tr><td><code>trim()</code></td><td>Remove edge spaces</td><td><code>" hi ".trim()</code></td><td>"hi"</td></tr>
-      <tr><td><code>contains(s)</code></td><td>Has this text?</td><td><code>"Hello".contains("ell")</code></td><td>true</td></tr>
-      <tr><td><code>replace(a,b)</code></td><td>Replace text</td><td><code>"cat".replace("c","b")</code></td><td>"bat"</td></tr>
-      <tr><td><code>split(sep)</code></td><td>Split into array</td><td><code>"a,b,c".split(",")</code></td><td>[a,b,c]</td></tr>
-      <tr><td><code>substring(i,j)</code></td><td>Extract part</td><td><code>"Hello".substring(1,3)</code></td><td>"el"</td></tr>
-      <tr><td><code>equals(s)</code></td><td>Compare content</td><td><code>"hi".equals("hi")</code></td><td>true</td></tr>
-      <tr><td><code>indexOf(s)</code></td><td>Find position</td><td><code>"Hello".indexOf("l")</code></td><td>2</td></tr>
-      <tr><td><code>isEmpty()</code></td><td>Is it empty?</td><td><code>"".isEmpty()</code></td><td>true</td></tr>
-    </table>
-  </div>
+<div class="sec or"><div class="sh">🗂️ Collections Hierarchy</div><div class="sb2">
+<div class="dg"><div class="dg-t">Java Collections Framework hierarchy</div>
+<svg viewBox="0 0 640 200" xmlns="http://www.w3.org/2000/svg">
+  <defs><marker id="a6" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0L0,6L7,3z" fill="#aaa"/></marker></defs>
+  <rect x="230" y="5" width="180" height="28" rx="5" fill="#e8690b" stroke="#c75b00" stroke-width="2"/>
+  <text x="320" y="23" text-anchor="middle" fill="#fff" font-family="Arial" font-weight="700" font-size="12">Collection (interface)</text>
+  <line x1="260" y1="33" x2="120" y2="60" stroke="#aaa" stroke-width="2" marker-end="url(#a6)"/>
+  <line x1="320" y1="33" x2="320" y2="58" stroke="#aaa" stroke-width="2" marker-end="url(#a6)"/>
+  <line x1="380" y1="33" x2="520" y2="60" stroke="#aaa" stroke-width="2" marker-end="url(#a6)"/>
+  <!-- List -->
+  <rect x="30" y="60" width="180" height="25" rx="4" fill="#e3f0ff" stroke="#1565c0" stroke-width="2"/>
+  <text x="120" y="76" text-anchor="middle" fill="#1565c0" font-family="Arial" font-weight="700" font-size="11">List (interface)</text>
+  <line x1="70" y1="87" x2="50" y2="114" stroke="#aaa" stroke-width="1.5" marker-end="url(#a6)"/>
+  <line x1="120" y1="87" x2="120" y2="112" stroke="#aaa" stroke-width="1.5" marker-end="url(#a6)"/>
+  <line x1="170" y1="87" x2="185" y2="112" stroke="#aaa" stroke-width="1.5" marker-end="url(#a6)"/>
+  <rect x="5" y="114" width="90" height="24" rx="4" fill="#bbdefb" stroke="#1565c0"/>
+  <text x="50" y="130" text-anchor="middle" fill="#0d47a1" font-family="Arial" font-size="10" font-weight="700">ArrayList</text>
+  <rect x="75" y="114" width="90" height="24" rx="4" fill="#bbdefb" stroke="#1565c0"/>
+  <text x="120" y="130" text-anchor="middle" fill="#0d47a1" font-family="Arial" font-size="10" font-weight="700">LinkedList</text>
+  <rect x="150" y="114" width="80" height="24" rx="4" fill="#bbdefb" stroke="#1565c0"/>
+  <text x="190" y="130" text-anchor="middle" fill="#0d47a1" font-family="Arial" font-size="10" font-weight="700">Vector</text>
+  <!-- Set -->
+  <rect x="230" y="60" width="180" height="25" rx="4" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+  <text x="320" y="76" text-anchor="middle" fill="#2e7d32" font-family="Arial" font-weight="700" font-size="11">Set (interface)</text>
+  <line x1="280" y1="87" x2="250" y2="112" stroke="#aaa" stroke-width="1.5" marker-end="url(#a6)"/>
+  <line x1="360" y1="87" x2="390" y2="112" stroke="#aaa" stroke-width="1.5" marker-end="url(#a6)"/>
+  <rect x="215" y="114" width="85" height="24" rx="4" fill="#c8e6c9" stroke="#2e7d32"/>
+  <text x="257" y="130" text-anchor="middle" fill="#1b5e20" font-family="Arial" font-size="10" font-weight="700">HashSet</text>
+  <rect x="360" y="114" width="85" height="24" rx="4" fill="#c8e6c9" stroke="#2e7d32"/>
+  <text x="402" y="130" text-anchor="middle" fill="#1b5e20" font-family="Arial" font-size="10" font-weight="700">TreeSet</text>
+  <!-- Queue -->
+  <rect x="430" y="60" width="180" height="25" rx="4" fill="#fff3e8" stroke="#e8690b" stroke-width="2"/>
+  <text x="520" y="76" text-anchor="middle" fill="#e8690b" font-family="Arial" font-weight="700" font-size="11">Queue (interface)</text>
+  <line x1="520" y1="87" x2="520" y2="112" stroke="#aaa" stroke-width="1.5" marker-end="url(#a6)"/>
+  <rect x="460" y="114" width="120" height="24" rx="4" fill="#ffe0b2" stroke="#e8690b"/>
+  <text x="520" y="130" text-anchor="middle" fill="#bf360c" font-family="Arial" font-size="10" font-weight="700">LinkedList/PriorityQueue</text>
+  <!-- Map -->
+  <rect x="5" y="165" width="630" height="28" rx="5" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="2"/>
+  <text x="320" y="183" text-anchor="middle" fill="#4a148c" font-family="Arial" font-weight="700" font-size="11">Map (separate — HashMap | LinkedHashMap | TreeMap | Hashtable)</text>
+</svg>
 </div>
-<div class="section sec-green">
-  <div class="section-head">💻 Real Example — Email Validator</div>
-  <div class="section-body">
-    <div class="rw"><b>📧 Real World: Validate and clean an email address</b></div>
-    <div class="code-wrap"><div class="code-label">Java Code</div>
-    <pre><span class="cls">String</span> email = <span class="str">"  Rahul.Kumar@Gmail.COM  "</span>;
-email = email.<span class="fn">trim</span>().<span class="fn">toLowerCase</span>();
-<span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Cleaned: "</span> + email);
+</div></div>
 
-<span class="kw">if</span> (email.<span class="fn">contains</span>(<span class="str">"@"</span>) && email.<span class="fn">contains</span>(<span class="str">"."</span>)) {
-    <span class="cls">String</span>[] parts = email.<span class="fn">split</span>(<span class="str">"@"</span>);
-    <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Username: "</span> + parts[<span class="num">0</span>]);
-    <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Domain  : "</span> + parts[<span class="num">1</span>]);
-    <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Valid ✅"</span>);
-}</pre></div>
-    <div class="out-wrap"><div class="out-label">▶ Output</div><div class="out-box">Cleaned: rahul.kumar@gmail.com<br>Username: rahul.kumar<br>Domain  : gmail.com<br>Valid ✅</div></div>
-    <div class="warn"><b>⚠️ Always use .equals() to compare Strings!</b><code>"hi" == "hi"</code> may give wrong result. Always use <code>"hi".equals("hi")</code> ✅</div>
-  </div>
-</div>
-`}},
+<div class="sec bl"><div class="sh">💻 ArrayList — Complete Program</div><div class="sb2">
+<div class="rw"><b>🛒 Real World: E-commerce cart management</b></div>
+<div class="cl">Java Program</div>
+<pre><span class="kw">import</span> java.util.*;
+<span class="cls">ArrayList</span>&lt;<span class="cls">String</span>&gt; cart = <span class="kw">new</span> <span class="cls">ArrayList</span>&lt;&gt;();
 
-]; // END TOPICS
+cart.<span class="fn">add</span>(<span class="str">"Phone"</span>);     <span class="cmt">// add at end</span>
+cart.<span class="fn">add</span>(<span class="str">"Laptop"</span>);
+cart.<span class="fn">add</span>(<span class="num">1</span>, <span class="str">"Case"</span>);  <span class="cmt">// add at index 1</span>
+cart.<span class="fn">add</span>(<span class="str">"Charger"</span>);
+<span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Cart: "</span> + cart);        <span class="cmt">// [Phone, Case, Laptop, Charger]</span>
+<span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Size: "</span> + cart.<span class="fn">size</span>());
+<span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Item 2: "</span> + cart.<span class="fn">get</span>(<span class="num">2</span>));   <span class="cmt">// Laptop</span>
+<span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Has Laptop: "</span> + cart.<span class="fn">contains</span>(<span class="str">"Laptop"</span>));
+cart.<span class="fn">remove</span>(<span class="str">"Case"</span>);
+<span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"After remove: "</span> + cart);
+<span class="cls">Collections</span>.<span class="fn">sort</span>(cart);
+<span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Sorted: "</span> + cart);</pre>
+<div class="ol">Output</div>
+<div class="ob">Cart: [Phone, Case, Laptop, Charger]<br>Size: 4<br>Item 2: Laptop<br>Has Laptop: true<br>After remove: [Phone, Laptop, Charger]<br>Sorted: [Charger, Laptop, Phone]</div>
+</div></div>
 
-/* ===========================================
-   APP ENGINE
-   =========================================== */
-let current = null;
+<div class="sec gr"><div class="sh">💻 HashMap — Complete Program</div><div class="sb2">
+<div class="rw"><b>📊 Real World: Student roll number → name lookup</b></div>
+<div class="cl">Java Program</div>
+<pre><span class="kw">import</span> java.util.*;
+<span class="cls">HashMap</span>&lt;<span class="cls">Integer</span>, <span class="cls">String</span>&gt; students = <span class="kw">new</span> <span class="cls">HashMap</span>&lt;&gt;();
 
-window.addEventListener('DOMContentLoaded', () => {
-  buildSidebar();
-  buildCards();
-  document.getElementById('totalCount').textContent = TOPICS.length;
+students.<span class="fn">put</span>(<span class="num">101</span>, <span class="str">"Rahul"</span>);
+students.<span class="fn">put</span>(<span class="num">102</span>, <span class="str">"Priya"</span>);
+students.<span class="fn">put</span>(<span class="num">103</span>, <span class="str">"Amit"</span>);
+students.<span class="fn">put</span>(<span class="num">101</span>, <span class="str">"Rahul Kumar"</span>); <span class="cmt">// overwrites 101</span>
+
+<span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Roll 101: "</span> + students.<span class="fn">get</span>(<span class="num">101</span>));
+<span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Has 102: "</span> + students.<span class="fn">containsKey</span>(<span class="num">102</span>));
+<span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"All students:"</span>);
+<span class="kw">for</span>(<span class="cls">Map</span>.<span class="cls">Entry</span>&lt;<span class="cls">Integer</span>,<span class="cls">String</span>&gt; e : students.<span class="fn">entrySet</span>()){
+    <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"  "</span> + e.<span class="fn">getKey</span>() + <span class="str">" → "</span> + e.<span class="fn">getValue</span>());
+}</pre>
+<div class="ol">Output</div>
+<div class="ob">Roll 101: Rahul Kumar<br>Has 102: true<br>All students:<br>  101 → Rahul Kumar<br>  102 → Priya<br>  103 → Amit</div>
+</div></div>
+
+<div class="sec pu"><div class="sh">🎯 Interview Questions — Collections</div><div class="sb2">
+<h3>Q1. ArrayList vs LinkedList?</h3>
+<table>
+  <tr><th>ArrayList</th><th>LinkedList</th></tr>
+  <tr><td>Dynamic array internally</td><td>Doubly linked list internally</td></tr>
+  <tr><td>Fast random access O(1)</td><td>Slow random access O(n)</td></tr>
+  <tr><td>Slow insert/delete in middle O(n)</td><td>Fast insert/delete O(1)</td></tr>
+  <tr><td>Less memory</td><td>More memory (stores pointers)</td></tr>
+</table>
+<h3>Q2. HashMap vs Hashtable?</h3>
+<table>
+  <tr><th>HashMap</th><th>Hashtable</th></tr>
+  <tr><td>Not thread-safe</td><td>Thread-safe (synchronized)</td></tr>
+  <tr><td>Allows null key/value</td><td>No null key or value</td></tr>
+  <tr><td>Faster</td><td>Slower</td></tr>
+  <tr><td>Java 1.2</td><td>Legacy (Java 1.0)</td></tr>
+</table>
+</div></div>
+`},
+
+]; // END OF TOPICS
+
+/* ========= APP ENGINE ========= */
+let cur=null;
+window.addEventListener('DOMContentLoaded',()=>{
+  buildNav(); buildGrid();
+  document.getElementById('tc2').textContent=T.length;
   initSearch();
-  const h = location.hash.slice(1);
-  if(h){ const t=TOPICS.find(x=>x.id===h); if(t) showTopic(t.id); }
+  const h=location.hash.slice(1);
+  if(h){const t=T.find(x=>x.id===h);if(t)show(t.id);}
 });
 
-function buildSidebar(){
-  const nav = document.getElementById('topicNav');
-  nav.innerHTML = '';
-  const cats = [...new Set(TOPICS.map(t=>t.cat))];
+function buildNav(){
+  const nl=document.getElementById('navlist');
+  nl.innerHTML='';
+  const cats=[...new Set(T.map(t=>t.cat))];
   cats.forEach(cat=>{
-    const sec = document.createElement('div');
-    sec.className = 'sb-section';
-    sec.innerHTML = `<div class="sb-section-title">${cat}</div>`;
-    TOPICS.filter(t=>t.cat===cat).forEach(t=>{
-      const a = document.createElement('div');
-      a.className = 'sb-link';
-      a.id = 'sb-'+t.id;
-      a.innerHTML = `<div class="sb-num">${t.num}</div><span>${t.icon} ${t.title}</span>`;
-      a.onclick = ()=>showTopic(t.id);
-      sec.appendChild(a);
+    const d=document.createElement('div');
+    d.innerHTML=`<div class="ncat">${cat}</div>`;
+    T.filter(t=>t.cat===cat).forEach(t=>{
+      const a=document.createElement('div');
+      a.className='nlink'; a.id='nl-'+t.id;
+      a.innerHTML=`<span class="nn">${t.num}</span><span>${t.icon} ${t.title}</span>`;
+      a.onclick=()=>show(t.id);
+      d.appendChild(a);
     });
-    nav.appendChild(sec);
+    nl.appendChild(d);
   });
 }
 
-function buildCards(){
-  const grid = document.getElementById('topicCards');
-  grid.innerHTML = TOPICS.map(t=>`
-    <div class="tc" onclick="showTopic('${t.id}')">
-      <div class="tc-icon">${t.icon}</div>
-      <div class="tc-cat">${t.cat} · #${t.num}</div>
-      <div class="tc-title">${t.title}</div>
-    </div>
-  `).join('');
+function buildGrid(){
+  const g=document.getElementById('wg');
+  g.innerHTML=T.map(t=>`
+    <div class="wc" onclick="show('${t.id}')">
+      <div class="wc-icon">${t.icon}</div>
+      <div class="wc-cat">${t.cat} · #${t.num}</div>
+      <div class="wc-title">${t.title}</div>
+    </div>`).join('');
 }
 
-function showTopic(id){
-  const t = TOPICS.find(x=>x.id===id);
-  if(!t) return;
-  current = id;
-  location.hash = id;
-
-  document.querySelectorAll('.sb-link').forEach(e=>e.classList.remove('active'));
-  const sb = document.getElementById('sb-'+id);
-  if(sb){ sb.classList.add('active'); sb.scrollIntoView({block:'nearest'}); }
-
-  document.getElementById('welcome').style.display = 'none';
-  const pg = document.getElementById('topic-page');
-  pg.style.display = 'block';
-
-  const idx = TOPICS.findIndex(x=>x.id===id);
-  const prev = TOPICS[idx-1], next = TOPICS[idx+1];
-
-  pg.innerHTML = t.content() + `
-    <div class="nav-btns">
-      ${prev?`<button class="btn btn-sec" onclick="showTopic('${prev.id}')">← ${prev.icon} ${prev.title}</button>`:''}
-      ${next?`<button class="btn btn-primary" onclick="showTopic('${next.id}')">Next: ${next.icon} ${next.title} →</button>`:'<span style="color:#888">🎉 All topics done!</span>'}
+function show(id){
+  const t=T.find(x=>x.id===id); if(!t) return;
+  cur=id; location.hash=id;
+  document.querySelectorAll('.nlink').forEach(e=>e.classList.remove('on'));
+  const nb=document.getElementById('nl-'+id);
+  if(nb){nb.classList.add('on');nb.scrollIntoView({block:'nearest'});}
+  document.getElementById('wp').style.display='none';
+  const tp=document.getElementById('tp');
+  tp.style.display='block';
+  const idx=T.findIndex(x=>x.id===id);
+  const pv=T[idx-1],nx=T[idx+1];
+  tp.innerHTML=t.content()+`
+    <div class="nbs">
+      ${pv?`<button class="btn bs" onclick="show('${pv.id}')">← ${pv.icon} ${pv.title}</button>`:''}
+      ${nx?`<button class="btn bp" onclick="show('${nx.id}')">Next: ${nx.icon} ${nx.title} →</button>`:'<span style="color:#888;padding:8px">🎉 All topics completed!</span>'}
     </div>`;
-
   window.scrollTo({top:0,behavior:'smooth'});
 }
 
 function initSearch(){
-  const inp = document.getElementById('searchInput');
-  const drop = document.getElementById('search-drop');
-
+  const inp=document.getElementById('sin');
+  const dr=document.getElementById('sdrop');
   inp.addEventListener('input',()=>{
-    const q = inp.value.trim().toLowerCase();
-    if(!q){ drop.className=''; return; }
-    const res = TOPICS.filter(t=>
-      t.title.toLowerCase().includes(q)||
-      t.shortDesc.toLowerCase().includes(q)||
-      t.cat.toLowerCase().includes(q)
-    );
-    drop.innerHTML = res.length
-      ? res.map(t=>`<div class="sd-item" data-id="${t.id}"><div class="sd-t">${t.icon} ${t.title}</div><div class="sd-s">Topic ${t.num} · ${t.cat} — ${t.shortDesc}</div></div>`).join('')
-      : `<div class="sd-item"><div class="sd-t">No results for "${inp.value}"</div></div>`;
-    drop.className = 'open';
-    drop.querySelectorAll('.sd-item[data-id]').forEach(el=>{
-      el.onclick=()=>{ showTopic(el.dataset.id); inp.value=''; drop.className=''; };
-    });
+    const q=inp.value.trim().toLowerCase();
+    if(!q){dr.className='';return;}
+    const r=T.filter(t=>t.title.toLowerCase().includes(q)||t.shortDesc.toLowerCase().includes(q)||t.cat.toLowerCase().includes(q));
+    dr.innerHTML=r.length
+      ?r.map(t=>`<div class="si-item" data-id="${t.id}"><div class="si-t">${t.icon} ${t.title}</div><div class="si-s">#${t.num} · ${t.cat} — ${t.shortDesc}</div></div>`).join('')
+      :`<div class="si-item"><div class="si-t">No results for "${inp.value}"</div></div>`;
+    dr.className='on';
+    dr.querySelectorAll('.si-item[data-id]').forEach(el=>el.onclick=()=>{show(el.dataset.id);inp.value='';dr.className='';});
   });
-
-  document.addEventListener('click',e=>{
-    if(!inp.contains(e.target)&&!drop.contains(e.target)) drop.className='';
-  });
-  inp.addEventListener('keydown',e=>{ if(e.key==='Escape'){ inp.value=''; drop.className=''; }});
+  document.addEventListener('click',e=>{if(!inp.contains(e.target)&&!dr.contains(e.target))dr.className='';});
+  inp.addEventListener('keydown',e=>{if(e.key==='Escape'){inp.value='';dr.className='';}});
 }
 </script>
 </body>
